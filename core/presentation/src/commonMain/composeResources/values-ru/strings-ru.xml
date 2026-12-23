@@ -1486,6 +1486,7 @@
     <string name="paper_day">День</string>
     <string name="paper_night">Ночь</string>
     <string name="repo_card_details">Подробнее</string>
+    <string name="repo_card_read">Читать</string>
     <string name="sidebar_browse">Обзор</string>
     <string name="sidebar_categories">Категории</string>
     <string name="sidebar_platform">Платформа</string>

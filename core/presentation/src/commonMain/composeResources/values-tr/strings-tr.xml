@@ -1484,6 +1484,7 @@
     <string name="paper_day">Gündüz</string>
     <string name="paper_night">Gece</string>
     <string name="repo_card_details">Ayrıntılar</string>
+    <string name="repo_card_read">Oku</string>
     <string name="sidebar_browse">Gözat</string>
     <string name="sidebar_categories">Kategoriler</string>
     <string name="sidebar_platform">Platform</string>

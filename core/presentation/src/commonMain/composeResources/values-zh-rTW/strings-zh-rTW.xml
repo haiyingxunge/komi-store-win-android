@@ -1443,6 +1443,7 @@
     <string name="paper_day">白天</string>
     <string name="paper_night">夜晚</string>
     <string name="repo_card_details">詳情</string>
+    <string name="repo_card_read">閱讀</string>
     <string name="sidebar_browse">瀏覽</string>
     <string name="sidebar_categories">分類</string>
     <string name="sidebar_platform">平臺</string>

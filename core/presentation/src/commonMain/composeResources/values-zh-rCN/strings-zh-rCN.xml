@@ -1426,6 +1426,7 @@
     <string name="paper_day">日间</string>
     <string name="paper_night">夜间</string>
     <string name="repo_card_details">详情</string>
+    <string name="repo_card_read">阅读</string>
     <string name="sidebar_browse">浏览</string>
     <string name="sidebar_categories">分类</string>
     <string name="sidebar_platform">平台</string>

@@ -1518,6 +1518,7 @@
     <string name="paper_day">نهار</string>
     <string name="paper_night">ليل</string>
     <string name="repo_card_details">التفاصيل</string>
+    <string name="repo_card_read">اقرأ</string>
     <string name="sidebar_browse">تصفح</string>
     <string name="sidebar_categories">الفئات</string>
     <string name="sidebar_platform">المنصة</string>

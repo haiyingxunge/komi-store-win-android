@@ -1454,6 +1454,7 @@
     <string name="paper_day">Jour</string>
     <string name="paper_night">Nuit</string>
     <string name="repo_card_details">Détails</string>
+    <string name="repo_card_read">Lire</string>
     <string name="sidebar_browse">Parcourir</string>
     <string name="sidebar_categories">Catégories</string>
     <string name="sidebar_platform">Plateforme</string>

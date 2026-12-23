@@ -1474,6 +1474,7 @@
     <string name="paper_day">데이</string>
     <string name="paper_night">나이트</string>
     <string name="repo_card_details">세부 정보</string>
+    <string name="repo_card_read">읽기</string>
     <string name="sidebar_browse">둘러보기</string>
     <string name="sidebar_categories">카테고리</string>
     <string name="sidebar_platform">플랫폼</string>

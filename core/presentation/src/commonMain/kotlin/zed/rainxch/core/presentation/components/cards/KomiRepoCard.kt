@@ -72,6 +72,7 @@ import zed.rainxch.core.presentation.utils.toLabel
 import zed.rainxch.githubstore.core.presentation.res.Res
 import zed.rainxch.githubstore.core.presentation.res.repo_card_new_release
 import zed.rainxch.githubstore.core.presentation.res.repo_card_rank_no
+import zed.rainxch.githubstore.core.presentation.res.repo_card_read
 import kotlin.math.roundToInt
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -284,7 +285,7 @@ fun KomiRepoCard(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     if (!compact) {
                         KomiText(
-                            text = "Read",
+                            text = stringResource(Res.string.repo_card_read),
                             role = KomiTextRole.LabelSmall,
                             color = colors.onSurface,
                             modifier = Modifier.padding(end = 2.dp),
