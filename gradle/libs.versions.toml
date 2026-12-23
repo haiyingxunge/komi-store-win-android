@@ -65,7 +65,6 @@ kover = "0.9.11"
 stability-analyzer = "0.15.0"
 konsist = "0.18.1"
 compose-rules = "0.6.0"
-flatpak-gradle-generator = "1.8.0"
 
 projectApplicationId = "zed.rainxch.githubstore"
 projectVersionName = "1.9.4"
@@ -232,7 +231,6 @@ ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 room = { id = "androidx.room", version.ref = "room" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 buildkonfig = { id = "com.codingfeline.buildkonfig", version.ref = "buildkonfig" }
-flatpak-gradle-generator = { id = "io.github.jwharm.flatpak-gradle-generator", version.ref = "flatpak-gradle-generator" }
 
 # Verification
 spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }

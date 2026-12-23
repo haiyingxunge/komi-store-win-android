@@ -1,4 +1,10 @@
 <resources>
+    <string name="notification_channel_updates_name">تحديثات التطبيقات</string>
+    <string name="notification_channel_updates_description">إشعارات عند توفر تحديثات للتطبيقات</string>
+    <string name="notification_channel_service_name">خدمة التحديث</string>
+    <string name="notification_channel_service_description">فحص التحديثات في الخلفية والتحديث التلقائي</string>
+    <string name="notification_channel_downloads_name">التنزيلات</string>
+    <string name="notification_channel_downloads_description">تقدم مباشر للتنزيلات الجارية</string>
     <string name="shortcut_search">البحث</string>
     <string name="shortcut_library">المكتبة</string>
     <string name="shortcut_favourites">المفضلة</string>

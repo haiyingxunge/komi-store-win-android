@@ -18,20 +18,8 @@ fun DiscoveryPlatform.toIcon(): ImageVector? =
             vectorResource(Res.drawable.ic_platform_android)
         }
 
-        DiscoveryPlatform.Macos -> {
-            vectorResource(Res.drawable.ic_platform_macos)
-        }
-
         DiscoveryPlatform.Windows -> {
             vectorResource(Res.drawable.ic_platform_windows)
-        }
-
-        DiscoveryPlatform.Linux -> {
-            vectorResource(Res.drawable.ic_platform_linux)
-        }
-
-        DiscoveryPlatform.Ios -> {
-            vectorResource(Res.drawable.ic_platform_ios)
         }
     }
 
@@ -46,19 +34,7 @@ fun DiscoveryPlatform.toLabel(): String =
             "Android"
         }
 
-        DiscoveryPlatform.Macos -> {
-            "macOS"
-        }
-
         DiscoveryPlatform.Windows -> {
             "Windows"
-        }
-
-        DiscoveryPlatform.Linux -> {
-            "Linux"
-        }
-
-        DiscoveryPlatform.Ios -> {
-            "iOS"
         }
     }

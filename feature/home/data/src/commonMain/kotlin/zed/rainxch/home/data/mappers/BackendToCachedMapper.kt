@@ -33,8 +33,6 @@ fun BackendRepoResponse.toCachedGithubRepoSummary(platform: DiscoveryPlatform = 
             buildList {
                 if (hasInstallersAndroid) add(DiscoveryPlatform.Android)
                 if (hasInstallersWindows) add(DiscoveryPlatform.Windows)
-                if (hasInstallersMacos) add(DiscoveryPlatform.Macos)
-                if (hasInstallersLinux) add(DiscoveryPlatform.Linux)
             },
         downloadCount = downloadCount,
         ratingAverage = rating?.average,

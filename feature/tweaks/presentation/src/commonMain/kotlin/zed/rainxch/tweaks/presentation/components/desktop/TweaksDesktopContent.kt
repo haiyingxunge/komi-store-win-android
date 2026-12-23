@@ -47,17 +47,15 @@ import zed.rainxch.tweaks.presentation.TweaksAction
 import zed.rainxch.tweaks.presentation.TweaksState
 import zed.rainxch.core.domain.model.appearance.AppPersonality
 import zed.rainxch.tweaks.presentation.components.sections.appSection
-import zed.rainxch.tweaks.presentation.components.shell.TweaksDecorSlot
-import zed.rainxch.tweaks.presentation.components.shell.tweaksKicker
 import zed.rainxch.tweaks.presentation.components.sections.connectivitySection
 import zed.rainxch.tweaks.presentation.components.sections.lookAndFeelSection
 import zed.rainxch.tweaks.presentation.components.sections.privacySection
 
-enum class DesktopSection(val slot: TweaksDecorSlot) {
-    LOOK(TweaksDecorSlot.LookAndFeel),
-    CONNECTIVITY(TweaksDecorSlot.Connectivity),
-    PRIVACY(TweaksDecorSlot.PrivacyData),
-    APP(TweaksDecorSlot.App),
+enum class DesktopSection {
+    LOOK,
+    CONNECTIVITY,
+    PRIVACY,
+    APP,
 }
 
 @Composable
@@ -123,18 +121,9 @@ fun TweaksDesktopContent(
                     modifier = Modifier.padding(start = 6.dp),
                 )
             }
-            tweaksKicker(TweaksDecorSlot.SettingsNavTitle)?.let { navKicker ->
-                KomiText(
-                    text = navKicker,
-                    role = KomiTextRole.Caption,
-                    color = colors.onSurfaceVariant,
-                    modifier = Modifier.padding(start = 6.dp, bottom = 14.dp),
-                )
-            }
             DesktopSection.entries.forEach { entry ->
                 NavRow(
                     label = entry.label(),
-                    kicker = tweaksKicker(entry.slot),
                     active = state.desktopSection == entry,
                     onClick = { onAction(TweaksAction.OnDesktopSectionSelected(entry)) },
                 )
@@ -196,7 +185,6 @@ fun TweaksDesktopContent(
 @Composable
 private fun NavRow(
     label: String,
-    kicker: String?,
     active: Boolean,
     onClick: () -> Unit,
 ) {
@@ -235,12 +223,5 @@ private fun NavRow(
             color = if (active) colors.onPrimary else colors.onSurface,
             modifier = Modifier.weight(1f),
         )
-        if (kicker != null) {
-            KomiText(
-                text = kicker,
-                role = KomiTextRole.Caption,
-                color = if (active) colors.onPrimary else colors.onSurfaceVariant,
-            )
-        }
     }
 }

@@ -90,18 +90,6 @@ fun PersonalityTile(
         ) {
             MiniCard(isManga = isManga, accent = colors.primary, onSurface = colors.onSurface, surface = colors.surface)
 
-            if (isManga) {
-                KomiText(
-                    text = "ドン",
-                    role = KomiTextRole.Label,
-                    color = colors.primary,
-                    modifier =
-                        Modifier
-                            .align(Alignment.TopEnd)
-                            .padding(top = 6.dp, end = 8.dp)
-                            .rotate(-6f),
-                )
-            }
             if (selected) {
                 Box(
                     modifier =

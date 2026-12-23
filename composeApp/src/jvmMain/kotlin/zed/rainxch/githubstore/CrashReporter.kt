@@ -74,23 +74,8 @@ object CrashReporter {
 
     private fun resolveLogDir(): File {
         val home = File(System.getProperty("user.home"))
-        return when {
-            DesktopOs.isMac -> {
-                File(home, "Library/Logs/Komi-Store")
-            }
-
-            DesktopOs.isWindows -> {
-                val localAppData = System.getenv("LOCALAPPDATA")?.let(::File) ?: home
-                File(localAppData, "Komi-Store/logs")
-            }
-
-            else -> {
-                val stateHome =
-                    System.getenv("XDG_STATE_HOME")?.let(::File)
-                        ?: File(home, ".local/state")
-                File(stateHome, "Komi-Store/logs")
-            }
-        }
+        val localAppData = System.getenv("LOCALAPPDATA")?.let(::File) ?: home
+        return File(localAppData, "Komi-Store/logs")
     }
 
     private fun timestamp(): String =

@@ -35,7 +35,6 @@ import zed.rainxch.githubstore.core.presentation.res.Res
 import zed.rainxch.githubstore.core.presentation.res.home_chart_popular
 import zed.rainxch.githubstore.core.presentation.res.home_chart_releases
 import zed.rainxch.githubstore.core.presentation.res.home_chart_trending
-import zed.rainxch.githubstore.core.presentation.res.home_masthead_subtitle
 import zed.rainxch.githubstore.core.presentation.res.home_masthead_title
 import zed.rainxch.home.presentation.components.RepositoryActionsSheet
 import zed.rainxch.home.presentation.model.ChartTab
@@ -94,7 +93,6 @@ private fun HomeScreen(
         topBar = {
             KomiTopBar(
                 title = stringResource(Res.string.home_masthead_title),
-                titleAccent = stringResource(Res.string.home_masthead_subtitle),
                 // The Desktop sidebar holds the platform.
                 actions =
                     if (isDesktop()) {

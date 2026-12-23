@@ -9,7 +9,6 @@ import androidx.compose.ui.window.WindowPosition
 import androidx.compose.ui.window.WindowState
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
-import zed.rainxch.core.domain.system.DesktopOs
 import java.awt.GraphicsEnvironment
 import java.awt.Rectangle
 import java.awt.Toolkit
@@ -41,28 +40,8 @@ object WindowStateStore {
 
     private val configFile: File by lazy {
         val home = File(System.getProperty("user.home"))
-        val dir =
-            when {
-                DesktopOs.isMac -> {
-                    File(home, "Library/Application Support/Komi-Store")
-                }
-
-                DesktopOs.isWindows -> {
-                    val appData = System.getenv("APPDATA")?.let(::File) ?: File(home, "AppData/Roaming")
-                    File(appData, "Komi-Store")
-                }
-
-                else -> {
-                    val xdg =
-                        System
-                            .getenv("XDG_CONFIG_HOME")
-                            ?.takeIf { it.isNotBlank() }
-                            ?.let(::File)
-                            ?: File(home, ".config")
-                    File(xdg, "Komi-Store")
-                }
-            }
-        File(dir, FILE_NAME)
+        val appData = System.getenv("APPDATA")?.let(::File) ?: File(home, "AppData/Roaming")
+        File(File(appData, "Komi-Store"), FILE_NAME)
     }
 
     fun load(): WindowState {

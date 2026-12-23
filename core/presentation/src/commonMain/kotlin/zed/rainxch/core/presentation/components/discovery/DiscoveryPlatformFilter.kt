@@ -24,11 +24,6 @@ import zed.rainxch.githubstore.core.presentation.res.Res
 import zed.rainxch.githubstore.core.presentation.res.feed_cd_search
 import zed.rainxch.githubstore.core.presentation.res.feed_platform_all
 import zed.rainxch.githubstore.core.presentation.res.feed_platform_picker_title
-import zed.rainxch.githubstore.core.presentation.res.feed_platform_picker_title_jp
-
-// The backend's feed and charts have no iOS data, and /v1/feed rejects platform=ios; iOS
-// discovery is in Search.
-private val FeedPlatforms = DiscoveryPlatform.entries - DiscoveryPlatform.Ios
 
 // Explore's and Top Charts' action: the platform filter, labelled with the current platform.
 @Composable
@@ -75,11 +70,10 @@ fun DiscoveryPlatformPicker(
         onDismiss = onDismiss,
         placement = KomiSheetPlacement.Bottom,
         title = stringResource(Res.string.feed_platform_picker_title),
-        titleJp = stringResource(Res.string.feed_platform_picker_title_jp),
     ) {
         KomiMenuList(
             entries =
-                FeedPlatforms
+                DiscoveryPlatform.entries
                     .map { platform ->
                         KomiMenuItem(
                             id = platform.name,

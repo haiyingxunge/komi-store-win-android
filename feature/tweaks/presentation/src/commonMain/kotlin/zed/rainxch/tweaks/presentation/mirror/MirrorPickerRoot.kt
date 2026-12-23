@@ -67,8 +67,6 @@ import zed.rainxch.githubstore.core.presentation.res.mirror_test_timeout
 import zed.rainxch.tweaks.presentation.components.shell.SettingsGroup
 import zed.rainxch.tweaks.presentation.components.shell.SettingsRow
 import zed.rainxch.tweaks.presentation.components.shell.SettingsSectionHead
-import zed.rainxch.tweaks.presentation.components.shell.TweaksDecorSlot
-import zed.rainxch.tweaks.presentation.components.shell.tweaksKicker
 import zed.rainxch.tweaks.presentation.mirror.components.CustomMirrorDialog
 import zed.rainxch.tweaks.presentation.mirror.components.DeployYourOwnHint
 
@@ -121,7 +119,6 @@ fun MirrorPickerRoot(
         topBar = {
             KomiTopBar(
                 title = stringResource(Res.string.mirror_picker_title),
-                titleAccent = tweaksKicker(TweaksDecorSlot.Mirror),
                 onBack = onNavigateBack,
             )
         },
@@ -145,10 +142,7 @@ fun MirrorPickerRoot(
                 color = colors.onSurfaceVariant,
             )
 
-            SettingsSectionHead(
-                stringResource(Res.string.mirror_section_official),
-                TweaksDecorSlot.MirrorOfficial
-            )
+            SettingsSectionHead(stringResource(Res.string.mirror_section_official))
             SettingsGroup {
                 SettingsRow(
                     title = stringResource(Res.string.mirror_pick_fastest),
@@ -185,10 +179,7 @@ fun MirrorPickerRoot(
                 }
             }
 
-            SettingsSectionHead(
-                stringResource(Res.string.mirror_section_community),
-                TweaksDecorSlot.MirrorCommunity
-            )
+            SettingsSectionHead(stringResource(Res.string.mirror_section_community))
             SettingsGroup {
                 community.forEachIndexed { index, mirror ->
                     MirrorSettingsRow(

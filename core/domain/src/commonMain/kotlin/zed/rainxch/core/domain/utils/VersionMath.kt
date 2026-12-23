@@ -96,7 +96,6 @@ object VersionMath {
             "x86_64",
             "universal",
             "android",
-            "ios",
         )
 
     private fun insertHyphenBeforeKnownMarker(s: String): String {

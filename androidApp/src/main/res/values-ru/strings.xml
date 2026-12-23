@@ -1,4 +1,10 @@
 <resources>
+    <string name="notification_channel_updates_name">Обновления приложений</string>
+    <string name="notification_channel_updates_description">Уведомления о доступных обновлениях приложений</string>
+    <string name="notification_channel_service_name">Служба обновлений</string>
+    <string name="notification_channel_service_description">Фоновая проверка обновлений и ход автообновления</string>
+    <string name="notification_channel_downloads_name">Загрузки</string>
+    <string name="notification_channel_downloads_description">Ход загрузок в реальном времени</string>
     <string name="shortcut_search">Поиск</string>
     <string name="shortcut_library">Библиотека</string>
     <string name="shortcut_favourites">Избранное</string>

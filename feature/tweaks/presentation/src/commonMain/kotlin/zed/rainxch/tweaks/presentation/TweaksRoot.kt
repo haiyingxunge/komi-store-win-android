@@ -17,7 +17,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.LifecycleEventObserver
@@ -34,9 +33,6 @@ import zed.rainxch.core.presentation.components.bars.KomiTopBar
 import zed.rainxch.core.presentation.components.icon.KomiIcon
 import zed.rainxch.core.presentation.components.overlays.rememberKomiToastState
 import zed.rainxch.core.presentation.components.scaffold.KomiScaffold
-import zed.rainxch.core.presentation.components.text.KomiText
-import zed.rainxch.core.presentation.components.text.KomiTextRole
-import zed.rainxch.core.presentation.locals.LocalPersonality
 import zed.rainxch.core.presentation.personality.utils.PersonalityPreview
 import zed.rainxch.core.presentation.utils.ObserveAsEvents
 import zed.rainxch.core.presentation.utils.constrainedContentWidth
@@ -50,8 +46,6 @@ import zed.rainxch.tweaks.presentation.components.sections.diagnosticsSection
 import zed.rainxch.tweaks.presentation.components.sections.installsSection
 import zed.rainxch.tweaks.presentation.components.sections.lookAndFeelSection
 import zed.rainxch.tweaks.presentation.components.sections.privacySection
-import zed.rainxch.tweaks.presentation.components.shell.TweaksDecorSlot
-import zed.rainxch.tweaks.presentation.components.shell.tweaksKicker
 import zed.rainxch.tweaks.presentation.feedback.components.FeedbackBottomSheet
 import zed.rainxch.tweaks.presentation.feedback.model.FeedbackChannel
 
@@ -202,7 +196,6 @@ fun TweaksRoot(
             topBar = {
                 KomiTopBar(
                     title = stringResource(Res.string.tweaks_title),
-                    titleAccent = tweaksKicker(TweaksDecorSlot.Settings),
                     onBack = onNavigateBack,
                 )
             },
@@ -262,16 +255,6 @@ fun TweaksRoot(
                     appSection(onOpenFeedback = { viewModel.onAction(TweaksAction.OnFeedbackClick) })
                     if (isAndroid()) {
                         diagnosticsSection(onAction = viewModel::onAction)
-                    }
-
-                    tweaksKicker(TweaksDecorSlot.Footer)?.let { footer ->
-                        KomiText(
-                            text = footer,
-                            role = KomiTextRole.Caption,
-                            color = LocalPersonality.current.colors.onSurfaceVariant,
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
-                        )
                     }
                 }
             }

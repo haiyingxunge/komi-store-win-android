@@ -1,7 +1,6 @@
 package zed.rainxch.core.data.utils
 
 import zed.rainxch.core.domain.helpers.BrowserHelper
-import zed.rainxch.core.domain.system.DesktopOs
 import java.awt.Desktop
 import java.net.URI
 
@@ -12,12 +11,6 @@ class DesktopBrowserHelper : BrowserHelper {
     ) {
         try {
             when {
-                DesktopOs.isLinux -> {
-                    val processBuilder = ProcessBuilder("xdg-open", url)
-                    processBuilder.redirectErrorStream(true)
-                    processBuilder.start()
-                }
-
                 Desktop.isDesktopSupported() &&
                     Desktop
                         .getDesktop()

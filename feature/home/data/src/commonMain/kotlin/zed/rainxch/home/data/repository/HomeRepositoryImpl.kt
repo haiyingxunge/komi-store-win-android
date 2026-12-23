@@ -565,9 +565,6 @@ class HomeRepositoryImpl(
             DiscoveryPlatform.All -> null
             DiscoveryPlatform.Android -> "android"
             DiscoveryPlatform.Windows -> "desktop"
-            DiscoveryPlatform.Macos -> "macos"
-            DiscoveryPlatform.Ios -> "ios"
-            DiscoveryPlatform.Linux -> "linux"
         }
 
     private fun Set<DiscoveryPlatform>.normalize(): Set<DiscoveryPlatform> {
@@ -590,7 +587,7 @@ class HomeRepositoryImpl(
                 if (desc.contains("android") || desc.contains("apk")) score += 3
             }
 
-            Platform.WINDOWS, Platform.MACOS, Platform.LINUX -> {
+            Platform.WINDOWS -> {
                 if (topics.any {
                         it in
                             setOf(
@@ -643,15 +640,6 @@ class HomeRepositoryImpl(
 
                         Platform.WINDOWS -> {
                             name.endsWith(".msi") || name.endsWith(".exe")
-                        }
-
-                        Platform.MACOS -> {
-                            name.endsWith(".dmg") || name.endsWith(".pkg")
-                        }
-
-                        Platform.LINUX -> {
-                            name.endsWith(".appimage") || name.endsWith(".deb") ||
-                                name.endsWith(".rpm") || name.endsWith(".pkg.tar.zst")
                         }
                     }
                 }

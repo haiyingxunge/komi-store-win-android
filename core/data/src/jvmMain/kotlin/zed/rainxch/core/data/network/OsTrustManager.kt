@@ -1,6 +1,5 @@
 package zed.rainxch.core.data.network
 
-import zed.rainxch.core.domain.system.DesktopOs
 import java.security.KeyStore
 import java.security.cert.CertificateException
 import java.security.cert.X509Certificate
@@ -36,12 +35,7 @@ internal fun buildOsTrustChainOrNull(): OsTrustChain? {
 private fun defaultTrustManagerOrNull(): X509TrustManager? = trustManagerFromKeyStore(null)
 
 private fun osTrustManagerOrNull(): X509TrustManager? {
-    val keyStore =
-        when {
-            DesktopOs.isWindows -> loadKeyStore("Windows-ROOT")
-            DesktopOs.isMac -> loadKeyStore("KeychainStore")
-            else -> null
-        } ?: return null
+    val keyStore = loadKeyStore("Windows-ROOT") ?: return null
     return trustManagerFromKeyStore(keyStore)
 }
 

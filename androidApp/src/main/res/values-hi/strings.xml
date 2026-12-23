@@ -1,4 +1,10 @@
 <resources>
+    <string name="notification_channel_updates_name">ऐप अपडेट</string>
+    <string name="notification_channel_updates_description">ऐप अपडेट उपलब्ध होने पर सूचनाएँ</string>
+    <string name="notification_channel_service_name">अपडेट सेवा</string>
+    <string name="notification_channel_service_description">पृष्ठभूमि में अपडेट जाँच और स्वचालित अपडेट प्रगति</string>
+    <string name="notification_channel_downloads_name">डाउनलोड</string>
+    <string name="notification_channel_downloads_description">चल रहे डाउनलोड की लाइव प्रगति</string>
     <string name="shortcut_search">खोज</string>
     <string name="shortcut_library">लाइब्रेरी</string>
     <string name="shortcut_favourites">पसंदीदा</string>

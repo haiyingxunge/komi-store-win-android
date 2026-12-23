@@ -35,6 +35,7 @@ import zed.rainxch.core.domain.repository.ProxyRepository
 import zed.rainxch.core.domain.repository.TweaksRepository
 import zed.rainxch.core.domain.system.PackageMonitor
 import zed.rainxch.core.domain.system.SystemInstallSerializer
+import zed.rainxch.githubstore.R
 import zed.rainxch.githubstore.app.di.initKoin
 import zed.rainxch.githubstore.app.diagnostics.DiagnosticSession
 import zed.rainxch.githubstore.app.diagnostics.diagnosticSessionModule
@@ -128,20 +129,20 @@ class GithubStoreApp : Application() {
         val updatesChannel =
             NotificationChannel(
                 UPDATES_CHANNEL_ID,
-                "App Updates",
+                getString(R.string.notification_channel_updates_name),
                 NotificationManager.IMPORTANCE_HIGH,
             ).apply {
-                description = "Notifications when app updates are available"
+                description = getString(R.string.notification_channel_updates_description)
             }
         notificationManager.createNotificationChannel(updatesChannel)
 
         val serviceChannel =
             NotificationChannel(
                 UPDATE_SERVICE_CHANNEL_ID,
-                "Update Service",
+                getString(R.string.notification_channel_service_name),
                 NotificationManager.IMPORTANCE_LOW,
             ).apply {
-                description = "Background update check and auto-update progress"
+                description = getString(R.string.notification_channel_service_description)
                 setShowBadge(false)
             }
         notificationManager.createNotificationChannel(serviceChannel)
@@ -149,10 +150,10 @@ class GithubStoreApp : Application() {
         val downloadsChannel =
             NotificationChannel(
                 DOWNLOADS_CHANNEL_ID,
-                "Downloads",
+                getString(R.string.notification_channel_downloads_name),
                 NotificationManager.IMPORTANCE_LOW,
             ).apply {
-                description = "Live progress for in-flight downloads"
+                description = getString(R.string.notification_channel_downloads_description)
                 setShowBadge(false)
             }
         notificationManager.createNotificationChannel(downloadsChannel)

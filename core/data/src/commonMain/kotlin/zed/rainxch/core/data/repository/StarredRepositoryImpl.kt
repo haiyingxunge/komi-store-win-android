@@ -297,23 +297,12 @@ class StarredRepositoryImpl(
             Platform.WINDOWS -> {
                 name.endsWith(".msi") || name.endsWith(".exe")
             }
-
-            Platform.MACOS -> {
-                name.endsWith(".dmg") || name.endsWith(".pkg")
-            }
-
-            Platform.LINUX -> {
-                name.endsWith(".appimage") || name.endsWith(".deb") ||
-                    name.endsWith(".rpm") || name.endsWith(".pkg.tar.zst")
-            }
         }
     }
 
     private fun matchesAnyPlatform(assetName: String): Boolean {
         val name = assetName.lowercase()
-        return name.endsWith(".apk") || name.endsWith(".msi") || name.endsWith(".exe") ||
-            name.endsWith(".dmg") || name.endsWith(".pkg") || name.endsWith(".appimage") ||
-            name.endsWith(".deb") || name.endsWith(".rpm") || name.endsWith(".pkg.tar.zst")
+        return name.endsWith(".apk") || name.endsWith(".msi") || name.endsWith(".exe")
     }
 
     private suspend fun checkForValidAssets(

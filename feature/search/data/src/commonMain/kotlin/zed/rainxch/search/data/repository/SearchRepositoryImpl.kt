@@ -237,9 +237,6 @@ class SearchRepositoryImpl(
             when (platform) {
                 DiscoveryPlatform.Android -> "android"
                 DiscoveryPlatform.Windows -> "windows"
-                DiscoveryPlatform.Macos -> "macos"
-                DiscoveryPlatform.Linux -> "linux"
-                DiscoveryPlatform.Ios -> return null
                 DiscoveryPlatform.All -> null
             }
 
@@ -461,11 +458,7 @@ class SearchRepositoryImpl(
         return when (platform) {
             DiscoveryPlatform.All -> {
                 name.endsWith(".apk") ||
-                    name.endsWith(".msi") || name.endsWith(".exe") ||
-                    name.endsWith(".dmg") || name.endsWith(".pkg") ||
-                    name.endsWith(".appimage") || name.endsWith(".deb") ||
-                    name.endsWith(".rpm") || name.endsWith(".pkg.tar.zst") ||
-                    name.endsWith(".ipa")
+                    name.endsWith(".msi") || name.endsWith(".exe")
             }
 
             DiscoveryPlatform.Android -> {
@@ -474,19 +467,6 @@ class SearchRepositoryImpl(
 
             DiscoveryPlatform.Windows -> {
                 name.endsWith(".exe") || name.endsWith(".msi")
-            }
-
-            DiscoveryPlatform.Macos -> {
-                name.endsWith(".dmg") || name.endsWith(".pkg")
-            }
-
-            DiscoveryPlatform.Linux -> {
-                name.endsWith(".appimage") || name.endsWith(".deb") ||
-                    name.endsWith(".rpm") || name.endsWith(".pkg.tar.zst")
-            }
-
-            DiscoveryPlatform.Ios -> {
-                name.endsWith(".ipa")
             }
         }
     }
@@ -581,9 +561,6 @@ class SearchRepositoryImpl(
             when (platform) {
                 DiscoveryPlatform.Android -> "android"
                 DiscoveryPlatform.Windows -> "windows"
-                DiscoveryPlatform.Macos -> "macos"
-                DiscoveryPlatform.Linux -> "linux"
-                DiscoveryPlatform.Ios -> "ios"
                 DiscoveryPlatform.All -> null
             }
 

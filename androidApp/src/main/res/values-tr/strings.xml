@@ -1,4 +1,10 @@
 <resources>
+    <string name="notification_channel_updates_name">Uygulama güncellemeleri</string>
+    <string name="notification_channel_updates_description">Uygulama güncellemeleri mevcut olduğunda bildirimler</string>
+    <string name="notification_channel_service_name">Güncelleme hizmeti</string>
+    <string name="notification_channel_service_description">Arka plan güncelleme denetimi ve otomatik güncelleme ilerlemesi</string>
+    <string name="notification_channel_downloads_name">İndirmeler</string>
+    <string name="notification_channel_downloads_description">Devam eden indirmeler için canlı ilerleme</string>
     <string name="shortcut_search">Ara</string>
     <string name="shortcut_library">Kütüphane</string>
     <string name="shortcut_favourites">Favoriler</string>

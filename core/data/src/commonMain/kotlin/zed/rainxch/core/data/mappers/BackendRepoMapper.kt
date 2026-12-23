@@ -55,6 +55,4 @@ private fun BackendRepoResponse.buildAvailablePlatforms(): List<DiscoveryPlatfor
     buildList {
         if (hasInstallersAndroid) add(DiscoveryPlatform.Android)
         if (hasInstallersWindows) add(DiscoveryPlatform.Windows)
-        if (hasInstallersMacos) add(DiscoveryPlatform.Macos)
-        if (hasInstallersLinux) add(DiscoveryPlatform.Linux)
     }

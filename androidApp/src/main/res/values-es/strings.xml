@@ -1,4 +1,10 @@
 <resources>
+    <string name="notification_channel_updates_name">Actualizaciones de apps</string>
+    <string name="notification_channel_updates_description">Notificaciones cuando hay actualizaciones de apps disponibles</string>
+    <string name="notification_channel_service_name">Servicio de actualización</string>
+    <string name="notification_channel_service_description">Comprobación de actualizaciones en segundo plano y progreso de la actualización automática</string>
+    <string name="notification_channel_downloads_name">Descargas</string>
+    <string name="notification_channel_downloads_description">Progreso en vivo de las descargas en curso</string>
     <string name="shortcut_search">Buscar</string>
     <string name="shortcut_library">Biblioteca</string>
     <string name="shortcut_favourites">Favoritos</string>

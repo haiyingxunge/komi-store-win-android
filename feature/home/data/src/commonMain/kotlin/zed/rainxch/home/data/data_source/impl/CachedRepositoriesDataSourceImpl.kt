@@ -160,7 +160,7 @@ class CachedRepositoriesDataSourceImpl(
         categorySlug: String,
         category: HomeCategory,
     ): CachedRepoResponse? = withContext(Dispatchers.IO) {
-        val platforms = listOf("android", "windows", "macos", "linux")
+        val platforms = listOf("android", "windows")
         val responses = coroutineScope {
             platforms.map { plat ->
                 async {
@@ -232,7 +232,7 @@ class CachedRepositoriesDataSourceImpl(
     private suspend fun fetchAllPlatformsTopicFromBackend(
         topicSlug: String,
     ): CachedRepoResponse? = withContext(Dispatchers.IO) {
-        val platforms = listOf("android", "windows", "macos", "linux")
+        val platforms = listOf("android", "windows")
         val responses = coroutineScope {
             platforms.map { plat ->
                 async {
@@ -280,20 +280,14 @@ class CachedRepositoriesDataSourceImpl(
             HomeCategory.TRENDING -> listOf(
                 "cached-data/trending/android.json",
                 "cached-data/trending/windows.json",
-                "cached-data/trending/macos.json",
-                "cached-data/trending/linux.json",
             )
             HomeCategory.HOT_RELEASE -> listOf(
                 "cached-data/new-releases/android.json",
                 "cached-data/new-releases/windows.json",
-                "cached-data/new-releases/macos.json",
-                "cached-data/new-releases/linux.json",
             )
             HomeCategory.MOST_POPULAR -> listOf(
                 "cached-data/most-popular/android.json",
                 "cached-data/most-popular/windows.json",
-                "cached-data/most-popular/macos.json",
-                "cached-data/most-popular/linux.json",
             )
         }
 
@@ -364,8 +358,6 @@ class CachedRepositoriesDataSourceImpl(
         val paths = listOf(
             "cached-data/topics/$topicFolder/android.json",
             "cached-data/topics/$topicFolder/windows.json",
-            "cached-data/topics/$topicFolder/macos.json",
-            "cached-data/topics/$topicFolder/linux.json",
         )
 
         val responses = coroutineScope {
@@ -424,8 +416,6 @@ class CachedRepositoriesDataSourceImpl(
         val filePlatform = when {
             path.contains("/android") -> DiscoveryPlatform.Android
             path.contains("/windows") -> DiscoveryPlatform.Windows
-            path.contains("/macos") -> DiscoveryPlatform.Macos
-            path.contains("/linux") -> DiscoveryPlatform.Linux
             else -> error("Unknown platform in path: $path")
         }
         return try {
@@ -462,9 +452,6 @@ class CachedRepositoriesDataSourceImpl(
     private fun DiscoveryPlatform.toApiSlug(): String? = when (this) {
         DiscoveryPlatform.Android -> "android"
         DiscoveryPlatform.Windows -> "windows"
-        DiscoveryPlatform.Macos -> "macos"
-        DiscoveryPlatform.Linux -> "linux"
-        DiscoveryPlatform.Ios -> null 
         DiscoveryPlatform.All -> null
     }
 

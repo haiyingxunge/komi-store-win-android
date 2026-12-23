@@ -1016,8 +1016,11 @@
     <string name="show_all_platforms_label">显示所有平台</string>
     <string name="platform_section_android">Android</string>
     <string name="platform_section_windows">Windows</string>
-    <string name="platform_section_macos">macOS</string>
-    <string name="platform_section_linux">Linux</string>
+    <string name="repo_card_rank_no">第</string>
+    <string name="repo_card_new_release">新发布</string>
+    <string name="auth_clipboard_github_code">GitHub 验证码</string>
+    <string name="share_save_dialog_title">保存导出的应用</string>
+    <string name="share_import_dialog_title">选择要导入的文件</string>
     <string name="section_chip_your_device">你的设备</string>
     <string name="section_chip_for_transfer">跨设备传输</string>
 
@@ -1391,20 +1394,9 @@
     <string name="repo_pages_pulls_empty_closed">没有已关闭的拉取请求。</string>
     <string name="repo_pages_pr_state_merged">已合并</string>
     <string name="repo_pages_pr_draft">草稿</string>
-    <string name="feed_end_cap">未完待续</string>
-    <string name="feed_masthead_subtitle">发现 · 探索应用</string>
-    <string name="home_masthead_subtitle">排行榜 · 精选应用</string>
-    <string name="feed_platform_picker_title_jp">选择平台</string>
-    <string name="sidebar_browse_jp">浏览</string>
-    <string name="sidebar_categories_jp">分类</string>
-    <string name="sidebar_nav_charts_jp">排行榜</string>
-    <string name="sidebar_nav_explore_jp">发现</string>
-    <string name="sidebar_nav_search_jp">搜索</string>
-    <string name="sidebar_nav_you_jp">我的</string>
-    <string name="sidebar_platform_jp">平台</string>
+    <string name="feed_end_cap">已经到底了</string>
     <string name="feed_masthead_title">Komi Store</string>
     <string name="feed_masthead_title_accent">Store</string>
-    <string name="platform_section_ios">iOS</string>
     <string name="paper_nord">Nord</string>
     <string name="appearance_section_paper">纸张</string>
     <string name="bottom_nav_top_charts_title">排行榜</string>

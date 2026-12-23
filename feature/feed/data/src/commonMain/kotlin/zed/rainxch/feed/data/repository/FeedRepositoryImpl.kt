@@ -87,7 +87,7 @@ class FeedRepositoryImpl(
     private suspend fun fetchOffline(platform: DiscoveryPlatform): FeedPage? {
         val slugs =
             when (platform) {
-                DiscoveryPlatform.All -> listOf("android", "windows", "macos", "linux")
+                DiscoveryPlatform.All -> listOf("android", "windows")
                 else -> listOfNotNull(platform.toApiSlug())
             }
         if (slugs.isEmpty()) return null
@@ -155,9 +155,6 @@ class FeedRepositoryImpl(
         when (this) {
             DiscoveryPlatform.Android -> "android"
             DiscoveryPlatform.Windows -> "windows"
-            DiscoveryPlatform.Macos -> "macos"
-            DiscoveryPlatform.Linux -> "linux"
-            DiscoveryPlatform.Ios -> "ios"
             DiscoveryPlatform.All -> null
         }
 

@@ -1,6 +1,5 @@
 package zed.rainxch.githubstore
 
-import zed.rainxch.core.domain.system.DesktopOs
 import java.io.BufferedReader
 import java.io.File
 import java.io.InputStreamReader
@@ -12,13 +11,9 @@ import java.net.Socket
 object DesktopDeepLink {
     private const val SINGLE_INSTANCE_PORT = 47632
     private const val SCHEME = "githubstore"
-    private const val DESKTOP_FILE_NAME = "github-store-deeplink"
 
     fun registerUriSchemeIfNeeded() {
-        when {
-            isWindows() -> registerWindows()
-            isLinux() -> registerLinux()
-        }
+        registerWindows()
     }
 
     private fun registerWindows() {
@@ -83,31 +78,6 @@ object DesktopDeepLink {
 
     private fun regEscape(value: String): String = value.replace("\\", "\\\\").replace("\"", "\\\"")
 
-    private fun registerLinux() {
-        val appsDir = File(System.getProperty("user.home"), ".local/share/applications")
-        val desktopFile = File(appsDir, "$DESKTOP_FILE_NAME.desktop")
-
-        if (desktopFile.exists()) return
-
-        val exePath = resolveExePath() ?: return
-
-        appsDir.mkdirs()
-
-        desktopFile.writeText(
-            """
-            [Desktop Entry]
-            Type=Application
-            Name=Komi Store
-            Exec="$exePath" %u
-            Terminal=false
-            MimeType=x-scheme-handler/$SCHEME;
-            NoDisplay=true
-            """.trimIndent(),
-        )
-
-        runCommand("xdg-mime", "default", "$DESKTOP_FILE_NAME.desktop", "x-scheme-handler/$SCHEME")
-    }
-
     fun tryForwardToRunningInstance(uri: String): Boolean =
         try {
             Socket("127.0.0.1", SINGLE_INSTANCE_PORT).use { socket ->
@@ -142,10 +112,6 @@ object DesktopDeepLink {
         thread.isDaemon = true
         thread.start()
     }
-
-    private fun isWindows(): Boolean = DesktopOs.isWindows
-
-    private fun isLinux(): Boolean = DesktopOs.isLinux
 
     private fun resolveExePath(): String? {
         System

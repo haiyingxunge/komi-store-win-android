@@ -1,5 +1,8 @@
 package zed.rainxch.core.presentation.personality.fonts
 
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.text.font.FontFamily
+
 enum class KomiScript {
     Latin,
     Cyrillic,
@@ -29,3 +32,15 @@ fun komiScriptForLanguageTag(tag: String?): KomiScript {
         else -> KomiScript.Latin
     }
 }
+
+@Composable
+fun standardFontFamily(script: KomiScript): FontFamily =
+    when (script) {
+        KomiScript.Latin, KomiScript.Cyrillic -> KomiFontFamily.notoSans()
+        KomiScript.Arabic -> KomiFontFamily.notoSansArabic()
+        KomiScript.Devanagari -> KomiFontFamily.notoSansDevanagari()
+        KomiScript.Bengali -> KomiFontFamily.notoSansBengali()
+        KomiScript.HanSimplified -> KomiFontFamily.notoSansSc()
+        KomiScript.Japanese -> KomiFontFamily.notoSansJp()
+        KomiScript.Korean -> KomiFontFamily.notoSansKr()
+    }
