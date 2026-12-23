@@ -102,8 +102,11 @@ sdk.dir=/path/to/Android/sdk
 # Desktop run (dev mode)
 ./gradlew :composeApp:run
 
+# Desktop portable build (Windows app-image folder under
+# composeApp/build/compose/binaries/main/app/)
+./gradlew :composeApp:createDistributable
+
 # Desktop installers
-./gradlew :composeApp:packageExe :composeApp:packageMsi    # Windows
 ./gradlew :composeApp:packageDmg :composeApp:packagePkg    # macOS
 ./gradlew :composeApp:packageDeb :composeApp:packageRpm    # Linux
 
