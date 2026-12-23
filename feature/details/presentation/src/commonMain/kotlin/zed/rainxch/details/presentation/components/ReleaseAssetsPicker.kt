@@ -292,8 +292,6 @@ private fun ReleaseAssetsItemsPicker(
                         listOf(
                             DiscoveryPlatform.Android to Res.string.platform_section_android,
                             DiscoveryPlatform.Windows to Res.string.platform_section_windows,
-                            DiscoveryPlatform.Macos to Res.string.platform_section_macos,
-                            DiscoveryPlatform.Linux to Res.string.platform_section_linux,
                         ).sortedByDescending { (platform, _) ->
                             groups[platform]?.any { it.id in installableIds } == true
                         }

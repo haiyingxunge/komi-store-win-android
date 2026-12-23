@@ -1,6 +1,11 @@
 package zed.rainxch.core.data.utils
 
+import kotlinx.coroutines.runBlocking
+import org.jetbrains.compose.resources.getString
 import zed.rainxch.core.domain.helpers.ShareManager
+import zed.rainxch.githubstore.core.presentation.res.Res
+import zed.rainxch.githubstore.core.presentation.res.share_import_dialog_title
+import zed.rainxch.githubstore.core.presentation.res.share_save_dialog_title
 import java.awt.Toolkit
 import java.awt.datatransfer.StringSelection
 import java.io.File
@@ -21,9 +26,10 @@ class DesktopShareManager : ShareManager {
         mimeType: String,
     ) {
         SwingUtilities.invokeLater {
+            val title = runBlocking { getString(Res.string.share_save_dialog_title) }
             val chooser =
                 JFileChooser().apply {
-                    dialogTitle = "Save exported apps"
+                    dialogTitle = title
                     selectedFile = File(fileName)
                     fileFilter = FileNameExtensionFilter("JSON files", "json")
                 }
@@ -44,9 +50,10 @@ class DesktopShareManager : ShareManager {
         onResult: (String?) -> Unit,
     ) {
         SwingUtilities.invokeLater {
+            val title = runBlocking { getString(Res.string.share_import_dialog_title) }
             val chooser =
                 JFileChooser().apply {
-                    dialogTitle = "Select file to import"
+                    dialogTitle = title
                     fileFilter = FileNameExtensionFilter("JSON files", "json")
                 }
 

@@ -29,6 +29,4 @@ private fun detectedPlatform(): DiscoveryPlatform =
     when (getPlatform()) {
         Platform.ANDROID -> DiscoveryPlatform.Android
         Platform.WINDOWS -> DiscoveryPlatform.Windows
-        Platform.MACOS -> DiscoveryPlatform.Macos
-        Platform.LINUX -> DiscoveryPlatform.Linux
     }

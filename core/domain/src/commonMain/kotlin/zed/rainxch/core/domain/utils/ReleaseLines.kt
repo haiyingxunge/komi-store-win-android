@@ -46,14 +46,9 @@ object ReleaseLines {
         setOf(
             "v",
             "android",
-            "ios",
             "desktop",
             "mobile",
             "windows",
             "win",
-            "macos",
-            "mac",
-            "osx",
-            "linux",
         )
 }

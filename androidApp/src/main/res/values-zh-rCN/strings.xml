@@ -4,4 +4,10 @@
     <string name="shortcut_favourites">收藏</string>
     <string name="shortcut_recently_viewed">最近查看</string>
     <string name="shortcut_recent_short">最近</string>
+    <string name="notification_channel_updates_name">应用更新</string>
+    <string name="notification_channel_updates_description">当应用有可用更新时发出通知</string>
+    <string name="notification_channel_service_name">更新服务</string>
+    <string name="notification_channel_service_description">后台检查更新与自动更新进度</string>
+    <string name="notification_channel_downloads_name">下载</string>
+    <string name="notification_channel_downloads_description">进行中下载的实时进度</string>
 </resources>

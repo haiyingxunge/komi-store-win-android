@@ -1,4 +1,10 @@
 <resources>
+    <string name="notification_channel_updates_name">앱 업데이트</string>
+    <string name="notification_channel_updates_description">앱 업데이트를 사용할 수 있을 때 알림</string>
+    <string name="notification_channel_service_name">업데이트 서비스</string>
+    <string name="notification_channel_service_description">백그라운드 업데이트 확인 및 자동 업데이트 진행 상황</string>
+    <string name="notification_channel_downloads_name">다운로드</string>
+    <string name="notification_channel_downloads_description">진행 중인 다운로드의 실시간 진행 상황</string>
     <string name="shortcut_search">검색</string>
     <string name="shortcut_library">라이브러리</string>
     <string name="shortcut_favourites">즐겨찾기</string>

@@ -25,7 +25,6 @@ import zed.rainxch.tweaks.presentation.components.shell.SettingsGroup
 import zed.rainxch.tweaks.presentation.components.shell.SettingsRow
 import zed.rainxch.tweaks.presentation.components.shell.SettingsSectionHead
 import zed.rainxch.tweaks.presentation.components.shell.SettingsValuePill
-import zed.rainxch.tweaks.presentation.components.shell.TweaksDecorSlot
 
 @Composable
 fun ColumnScope.lookAndFeelSection(
@@ -39,7 +38,7 @@ fun ColumnScope.lookAndFeelSection(
     onOpenLanguage: () -> Unit,
     showHead: Boolean = true,
 ) {
-    if (showHead) SettingsSectionHead(stringResource(Res.string.section_look_and_feel), TweaksDecorSlot.LookAndFeel)
+    if (showHead) SettingsSectionHead(stringResource(Res.string.section_look_and_feel))
     AppearanceHeadline(
         personality = personality,
         accent = accent,
@@ -65,7 +64,7 @@ fun ColumnScope.connectivitySection(
     onNavigateToMirrorPicker: () -> Unit,
     showHead: Boolean = true,
 ) {
-    if (showHead) SettingsSectionHead(stringResource(Res.string.section_connectivity), TweaksDecorSlot.Connectivity)
+    if (showHead) SettingsSectionHead(stringResource(Res.string.section_connectivity))
     connectionSectionContent(state = state, onAction = onAction)
     SourcesSectionContent(
         state = state,
@@ -82,7 +81,7 @@ fun ColumnScope.installsSection(
     onNavigateToSkippedUpdates: () -> Unit,
     showHead: Boolean = true,
 ) {
-    if (showHead) SettingsSectionHead(stringResource(Res.string.section_installs_and_updates), TweaksDecorSlot.InstallsUpdates)
+    if (showHead) SettingsSectionHead(stringResource(Res.string.section_installs_and_updates))
     installSectionContent(state = state, onAction = onAction)
     updatesSectionContent(
         state = state,
@@ -99,7 +98,7 @@ fun ColumnScope.privacySection(
     onNavigateToHostTokens: () -> Unit,
     showHead: Boolean = true,
 ) {
-    if (showHead) SettingsSectionHead(stringResource(Res.string.section_privacy_and_data), TweaksDecorSlot.PrivacyData)
+    if (showHead) SettingsSectionHead(stringResource(Res.string.section_privacy_and_data))
     storageSectionContent(state = state, onAction = onAction)
     privacySectionContent(
         state = state,
@@ -121,7 +120,7 @@ fun ColumnScope.appSection(
     onOpenFeedback: () -> Unit,
     showHead: Boolean = true,
 ) {
-    if (showHead) SettingsSectionHead(stringResource(Res.string.section_app_block), TweaksDecorSlot.App)
+    if (showHead) SettingsSectionHead(stringResource(Res.string.section_app_block))
     SettingsGroup {
         SettingsDrillRow(
             title = stringResource(Res.string.tweaks_entry_feedback),
@@ -137,11 +136,6 @@ fun ColumnScope.diagnosticsSection(
     onAction: (TweaksAction) -> Unit,
     showHead: Boolean = true,
 ) {
-    if (showHead) {
-        SettingsSectionHead(
-            label = stringResource(Res.string.tweaks_diagnostics_section_title),
-            slot = TweaksDecorSlot.Diagnostics,
-        )
-    }
+    if (showHead) SettingsSectionHead(stringResource(Res.string.tweaks_diagnostics_section_title))
     DiagnosticsSectionContent(onAction = onAction)
 }

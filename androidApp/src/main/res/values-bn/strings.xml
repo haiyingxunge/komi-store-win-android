@@ -1,4 +1,10 @@
 <resources>
+    <string name="notification_channel_updates_name">অ্যাপ আপডেট</string>
+    <string name="notification_channel_updates_description">অ্যাপের আপডেট পাওয়া গেলে বিজ্ঞপ্তি</string>
+    <string name="notification_channel_service_name">আপডেট পরিষেবা</string>
+    <string name="notification_channel_service_description">পটভূমিতে আপডেট পরীক্ষা এবং স্বয়ংক্রিয় আপডেটের অগ্রগতি</string>
+    <string name="notification_channel_downloads_name">ডাউনলোড</string>
+    <string name="notification_channel_downloads_description">চলমান ডাউনলোডের লাইভ অগ্রগতি</string>
     <string name="shortcut_search">অনুসন্ধান</string>
     <string name="shortcut_library">লাইব্রেরি</string>
     <string name="shortcut_favourites">প্রিয়</string>

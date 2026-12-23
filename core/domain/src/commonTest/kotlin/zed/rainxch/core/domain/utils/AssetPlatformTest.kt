@@ -4,6 +4,7 @@ import zed.rainxch.core.domain.model.repository.DiscoveryPlatform
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class AssetPlatformTest {
@@ -44,9 +45,13 @@ class AssetPlatformTest {
     }
 
     @Test
-    fun alpine_apk_groups_under_linux_not_android() {
-        assertEquals(DiscoveryPlatform.Linux, assetPlatformOf("task_3.51.1_linux_arm64.apk"))
+    fun only_android_and_windows_assets_get_a_platform() {
+        assertNull(assetPlatformOf("task_3.51.1_linux_arm64.apk"))
+        assertNull(assetPlatformOf("notesnook_mac_arm64.dmg"))
+        assertNull(assetPlatformOf("tool.AppImage"))
         assertEquals(DiscoveryPlatform.Android, assetPlatformOf("app-arm64-v8a-release.apk"))
         assertEquals(DiscoveryPlatform.Android, assetPlatformOf("v2rayNG_2.2.5_universal.apk"))
+        assertEquals(DiscoveryPlatform.Windows, assetPlatformOf("notesnook_win_x64.exe"))
+        assertEquals(DiscoveryPlatform.Windows, assetPlatformOf("app-x64.msi"))
     }
 }

@@ -21,28 +21,11 @@ fun assetPlatformOf(assetName: String): DiscoveryPlatform? {
     val lower = assetName.lowercase()
     return when {
         lower.endsWith(".apk") -> {
-            if (isAndroidApk(assetName)) DiscoveryPlatform.Android else DiscoveryPlatform.Linux
-        }
-
-        lower.endsWith(".ipa") -> {
-            DiscoveryPlatform.Ios
+            if (isAndroidApk(assetName)) DiscoveryPlatform.Android else null
         }
 
         lower.endsWith(".exe") || lower.endsWith(".msi") -> {
             DiscoveryPlatform.Windows
-        }
-
-        lower.endsWith(".dmg") || lower.endsWith(".pkg") -> {
-            DiscoveryPlatform.Macos
-        }
-
-        lower.endsWith(".deb") ||
-            lower.endsWith(".rpm") ||
-            lower.endsWith(".appimage") ||
-            lower.endsWith(".pkg.tar.zst") ||
-            lower.endsWith(".snap") ||
-            lower.endsWith(".flatpakref") -> {
-            DiscoveryPlatform.Linux
         }
 
         else -> {

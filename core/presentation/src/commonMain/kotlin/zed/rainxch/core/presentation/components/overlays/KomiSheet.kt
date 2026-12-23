@@ -73,7 +73,6 @@ fun KomiSheet(
     modifier: Modifier = Modifier,
     placement: KomiSheetPlacement = KomiSheetPlacement.Auto,
     title: String? = null,
-    titleJp: String? = null,
     maxWidth: Dp = 520.dp,
     dismissible: Boolean = true,
     screentone: Boolean = true,
@@ -104,7 +103,6 @@ fun KomiSheet(
                     personality = personality,
                     onDismiss = onDismiss,
                     title = title,
-                    titleJp = titleJp,
                     footer = footer,
                     screentone = screentone,
                     screenHeight = screenHeight,
@@ -116,7 +114,6 @@ fun KomiSheet(
                     personality = personality,
                     onDismiss = onDismiss,
                     title = title,
-                    titleJp = titleJp,
                     footer = footer,
                     maxWidth = maxWidth,
                     dismissible = dismissible,
@@ -160,7 +157,6 @@ private fun MangaBottomSheet(
     personality: MangaPersonality,
     onDismiss: () -> Unit,
     title: String?,
-    titleJp: String?,
     footer: (@Composable () -> Unit)?,
     screentone: Boolean,
     screenHeight: Dp,
@@ -188,7 +184,6 @@ private fun MangaBottomSheet(
             MangaSheetInner(
                 personality = personality,
                 title = title,
-                titleJp = titleJp,
                 footer = footer,
                 screentone = screentone,
                 grabber = true,
@@ -206,7 +201,6 @@ private fun MangaCenterDialog(
     personality: MangaPersonality,
     onDismiss: () -> Unit,
     title: String?,
-    titleJp: String?,
     footer: (@Composable () -> Unit)?,
     maxWidth: Dp,
     dismissible: Boolean,
@@ -253,7 +247,6 @@ private fun MangaCenterDialog(
                 MangaSheetInner(
                     personality = personality,
                     title = title,
-                    titleJp = titleJp,
                     footer = footer,
                     screentone = screentone,
                     grabber = false,
@@ -284,7 +277,6 @@ private data class PaddingSpec(
 private fun MangaSheetInner(
     personality: MangaPersonality,
     title: String?,
-    titleJp: String?,
     footer: (@Composable () -> Unit)?,
     screentone: Boolean,
     grabber: Boolean,
@@ -349,14 +341,6 @@ private fun MangaSheetInner(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
-                if (titleJp != null) {
-                    KomiText(
-                        text = titleJp,
-                        role = KomiTextRole.Caption,
-                        color = colors.onSurfaceVariant,
-                        maxLines = 1,
-                    )
-                }
             }
         }
 
@@ -554,7 +538,6 @@ private fun KomiSheetMangaPreview() {
                 onDismiss = {},
                 placement = KomiSheetPlacement.Center,
                 title = "Uninstall?",
-                titleJp = "削除",
                 footer = { PreviewFooter() },
             ) {
                 PreviewBody()
@@ -572,7 +555,6 @@ private fun KomiSheetMangaNightPreview() {
                 onDismiss = {},
                 placement = KomiSheetPlacement.Center,
                 title = "Choose platform",
-                titleJp = "対応OS"
             ) {
                 PreviewBody()
             }

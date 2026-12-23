@@ -1,4 +1,10 @@
 <resources>
+    <string name="notification_channel_updates_name">アプリの更新</string>
+    <string name="notification_channel_updates_description">アプリの更新があるときに通知</string>
+    <string name="notification_channel_service_name">更新サービス</string>
+    <string name="notification_channel_service_description">バックグラウンドでの更新確認と自動更新の進捗</string>
+    <string name="notification_channel_downloads_name">ダウンロード</string>
+    <string name="notification_channel_downloads_description">進行中のダウンロードのリアルタイム進捗</string>
     <string name="shortcut_search">検索</string>
     <string name="shortcut_library">ライブラリ</string>
     <string name="shortcut_favourites">お気に入り</string>

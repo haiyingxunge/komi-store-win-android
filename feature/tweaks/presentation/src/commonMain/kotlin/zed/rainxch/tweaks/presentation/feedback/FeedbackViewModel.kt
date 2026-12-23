@@ -176,7 +176,5 @@ class FeedbackViewModel(
         when (this) {
             Platform.ANDROID -> "Android"
             Platform.WINDOWS -> "Windows"
-            Platform.MACOS -> "macOS"
-            Platform.LINUX -> "Linux"
         }
 }

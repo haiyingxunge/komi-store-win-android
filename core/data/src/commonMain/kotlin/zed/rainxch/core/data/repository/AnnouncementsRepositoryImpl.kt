@@ -35,7 +35,7 @@ class AnnouncementsRepositoryImpl(
     private val platformTag: String =
         when (getPlatform()) {
             Platform.ANDROID -> "ANDROID"
-            Platform.WINDOWS, Platform.MACOS, Platform.LINUX -> "DESKTOP"
+            Platform.WINDOWS -> "DESKTOP"
         }
 
     private val lastRefreshFailed = MutableStateFlow(false)

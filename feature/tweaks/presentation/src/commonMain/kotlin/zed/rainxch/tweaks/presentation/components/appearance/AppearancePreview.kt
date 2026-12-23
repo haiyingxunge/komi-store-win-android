@@ -26,7 +26,6 @@ import zed.rainxch.tweaks.presentation.components.shell.SettingsGroup
 import zed.rainxch.tweaks.presentation.components.shell.SettingsRow
 import zed.rainxch.tweaks.presentation.components.shell.SettingsSectionHead
 import zed.rainxch.tweaks.presentation.components.shell.SettingsValuePill
-import zed.rainxch.tweaks.presentation.components.shell.TweaksDecorSlot
 
 @Preview
 @Composable
@@ -46,7 +45,7 @@ private fun AppearanceSectionPreview() {
                     .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            SettingsSectionHead(label = "Look & Feel", slot = TweaksDecorSlot.LookAndFeel)
+            SettingsSectionHead(label = "Look & Feel")
             AppearanceHeadline(
                 personality = personality,
                 accent = accent,

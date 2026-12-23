@@ -23,8 +23,6 @@ import zed.rainxch.core.presentation.personality.manga.mangaAccentSwatch
 import zed.rainxch.core.presentation.personality.toAccentId
 import zed.rainxch.core.presentation.personality.toMangaAccent
 import zed.rainxch.tweaks.presentation.components.shell.SettingsGroup
-import zed.rainxch.tweaks.presentation.components.shell.TweaksDecorSlot
-import zed.rainxch.tweaks.presentation.components.shell.tweaksKicker
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import zed.rainxch.githubstore.core.presentation.res.Res
@@ -54,7 +52,7 @@ fun AppearanceHeadline(
 ) {
     SettingsGroup(modifier = modifier) {
         Column(modifier = Modifier.padding(start = 15.dp, end = 15.dp, top = 16.dp, bottom = 17.dp)) {
-            HeadlineLabel(latin = "Personality", slot = TweaksDecorSlot.Personality)
+            HeadlineLabel(latin = "Personality")
             Row(
                 modifier = Modifier.padding(top = 11.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -73,7 +71,7 @@ fun AppearanceHeadline(
                 )
             }
 
-            HeadlineLabel(latin = "Accent", slot = TweaksDecorSlot.Accent, modifier = Modifier.padding(top = 18.dp))
+            HeadlineLabel(latin = "Accent", modifier = Modifier.padding(top = 18.dp))
             AccentRow(accent = accent, onAccentSelected = onAccentSelected, modifier = Modifier.padding(top = 10.dp))
         }
     }
@@ -82,29 +80,15 @@ fun AppearanceHeadline(
 @Composable
 private fun HeadlineLabel(
     latin: String,
-    slot: TweaksDecorSlot,
     modifier: Modifier = Modifier,
 ) {
     val colors = LocalPersonality.current.colors
-    val kicker = tweaksKicker(slot)
-    Row(
+    KomiText(
+        text = latin,
+        role = KomiTextRole.Stamp,
+        color = colors.onSurfaceVariant,
         modifier = modifier,
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        KomiText(
-            text = latin,
-            role = KomiTextRole.Stamp,
-            color = colors.onSurfaceVariant,
-        )
-        if (kicker != null) {
-            KomiText(
-                text = kicker,
-                role = KomiTextRole.Caption,
-                color = colors.onSurfaceVariant,
-            )
-        }
-    }
+    )
 }
 
 @Composable

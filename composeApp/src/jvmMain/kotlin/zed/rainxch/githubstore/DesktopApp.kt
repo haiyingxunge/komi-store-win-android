@@ -33,7 +33,6 @@ import zed.rainxch.core.data.services.LocalizationManager
 import zed.rainxch.core.domain.logging.KomiStoreLogger
 import zed.rainxch.core.domain.repository.ProxyRepository
 import zed.rainxch.core.domain.repository.TweaksRepository
-import zed.rainxch.core.domain.system.DesktopOs
 import zed.rainxch.githubstore.app.desktop.KeyboardNavigation
 import zed.rainxch.githubstore.app.desktop.KeyboardNavigationEvent
 import zed.rainxch.githubstore.app.di.initKoin
@@ -54,9 +53,7 @@ import zed.rainxch.githubstore.core.presentation.res.menubar_help_privacy
 import zed.rainxch.githubstore.core.presentation.res.recently_viewed
 import zed.rainxch.githubstore.core.presentation.res.tweaks_title
 import zed.rainxch.githubstore.desktop.WindowStateStore
-import zed.rainxch.githubstore.desktop.applyMacosWindowAppearance
 import zed.rainxch.githubstore.desktop.applyWindowsImmersiveDarkMode
-import zed.rainxch.githubstore.desktop.installMacosSystemAppearance
 import zed.rainxch.githubstore.utils.STARTUP_PREFERENCE_TIMEOUT_MS
 import java.awt.Desktop
 import java.net.URI
@@ -67,12 +64,7 @@ import kotlin.time.Duration.Companion.milliseconds
 private const val PRIVACY_POLICY_URL = "https://komistore.app/privacy-policy"
 
 fun main(args: Array<String>) {
-    installMacosSystemAppearance()
     CrashReporter.install()
-
-    A11yCrashGuard.install()
-
-    selectLinuxRenderBackendIfRequested()
 
     val deepLinkArg = args.firstOrNull()
 
@@ -178,7 +170,6 @@ fun main(args: Array<String>) {
             LaunchedEffect(window, resolvedDark) {
                 val dark = resolvedDark ?: return@LaunchedEffect
                 applyWindowsImmersiveDarkMode(window, dark)
-                applyMacosWindowAppearance(window, dark)
             }
             MenuBar {
                 Menu(text = stringResource(Res.string.menubar_file_menu)) {
@@ -263,12 +254,4 @@ private fun bootstrapProxy() {
     }.onFailure {
         logger.warn("$it - Proxy bootstrap failed")
     }
-}
-
-private fun selectLinuxRenderBackendIfRequested() {
-    if (!DesktopOs.isLinux) return
-    if (System.getProperty("skiko.renderApi") != null) return
-    val fromEnv = System.getenv("SKIKO_RENDER_API")?.trim().orEmpty()
-    if (fromEnv.isEmpty()) return
-    System.setProperty("skiko.renderApi", fromEnv)
 }

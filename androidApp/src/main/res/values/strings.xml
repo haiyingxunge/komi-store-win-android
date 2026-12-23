@@ -5,4 +5,10 @@
     <string name="shortcut_favourites">Favourites</string>
     <string name="shortcut_recently_viewed">Recently Viewed</string>
     <string name="shortcut_recent_short">Recent</string>
+    <string name="notification_channel_updates_name">App Updates</string>
+    <string name="notification_channel_updates_description">Notifications when app updates are available</string>
+    <string name="notification_channel_service_name">Update Service</string>
+    <string name="notification_channel_service_description">Background update check and auto-update progress</string>
+    <string name="notification_channel_downloads_name">Downloads</string>
+    <string name="notification_channel_downloads_description">Live progress for in-flight downloads</string>
 </resources>

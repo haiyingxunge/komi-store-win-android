@@ -1,5 +1,4 @@
 plugins {
-    alias(libs.plugins.flatpak.gradle.generator)
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.android.library) apply false
     alias(libs.plugins.compose.hot.reload) apply false
@@ -15,12 +14,6 @@ plugins {
     alias(libs.plugins.stability.analyzer) apply false
     alias(libs.plugins.spotless)
     alias(libs.plugins.kover)
-}
-
-tasks.flatpakGradleGenerator {
-    outputFile = file("packaging/flatpak/flatpak-sources.json")
-    downloadDirectory.set("./offline-repository")
-    excludeConfigurations.set(listOf("testCompileClasspath", "testRuntimeClasspath"))
 }
 
 spotless {

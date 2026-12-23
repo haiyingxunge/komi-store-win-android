@@ -46,6 +46,8 @@ kotlin {
         jvmMain {
             dependencies {
                 implementation(libs.ktor.client.okhttp)
+                implementation(libs.jetbrains.compose.components.resources)
+                implementation(projects.core.presentation)
             }
         }
 

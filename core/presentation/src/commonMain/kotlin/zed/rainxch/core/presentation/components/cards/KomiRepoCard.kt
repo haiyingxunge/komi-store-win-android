@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
+import org.jetbrains.compose.resources.stringResource
 import zed.rainxch.core.domain.model.repository.DiscoveryPlatform
 import zed.rainxch.core.presentation.components.GitHubStoreImage
 import zed.rainxch.core.presentation.components.chips.KomiChip
@@ -68,6 +69,9 @@ import zed.rainxch.core.presentation.spacing.Spacing
 import zed.rainxch.core.presentation.utils.formatReleasedAgo
 import zed.rainxch.core.presentation.utils.toIcon
 import zed.rainxch.core.presentation.utils.toLabel
+import zed.rainxch.githubstore.core.presentation.res.Res
+import zed.rainxch.githubstore.core.presentation.res.repo_card_new_release
+import zed.rainxch.githubstore.core.presentation.res.repo_card_rank_no
 import kotlin.math.roundToInt
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -481,7 +485,7 @@ private fun RankStamp(
                     ),
         )
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            KomiText(text = "NO.", role = KomiTextRole.Overline, color = colors.onPrimary)
+            KomiText(text = stringResource(Res.string.repo_card_rank_no), role = KomiTextRole.Overline, color = colors.onPrimary)
             KomiText(text = rank.toString().padStart(2, '0'), role = KomiTextRole.Numeral, color = colors.onPrimary)
         }
     }
@@ -525,7 +529,7 @@ private fun NewReleaseStamp(
                     .border(width = 2.dp, color = colors.outline)
                     .padding(horizontal = 7.dp, vertical = 3.dp),
         ) {
-            KomiText(text = "New Release", role = KomiTextRole.Overline, color = colors.onPrimary)
+            KomiText(text = stringResource(Res.string.repo_card_new_release), role = KomiTextRole.Overline, color = colors.onPrimary)
         }
         if (version != null) {
             KomiText(
@@ -660,8 +664,6 @@ private fun PreviewCards() {
                 persistentListOf(
                     DiscoveryPlatform.Android,
                     DiscoveryPlatform.Windows,
-                    DiscoveryPlatform.Macos,
-                    DiscoveryPlatform.Linux,
                 ),
             stars = 62100,
             downloads = 8330000,
@@ -676,7 +678,7 @@ private fun PreviewCards() {
             owner = "jellyfin",
             language = "C#",
             description = "The free software media system that puts you in control of streaming your media.",
-            platforms = persistentListOf(DiscoveryPlatform.Android, DiscoveryPlatform.Linux),
+            platforms = persistentListOf(DiscoveryPlatform.Android, DiscoveryPlatform.Windows),
             stars = 38400,
             downloads = 12040000,
             releasedAgoDays = 3,

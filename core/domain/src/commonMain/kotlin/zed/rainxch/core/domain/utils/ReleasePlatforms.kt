@@ -13,8 +13,6 @@ fun Platform.toDiscoveryPlatform(): DiscoveryPlatform =
     when (this) {
         Platform.ANDROID -> DiscoveryPlatform.Android
         Platform.WINDOWS -> DiscoveryPlatform.Windows
-        Platform.MACOS -> DiscoveryPlatform.Macos
-        Platform.LINUX -> DiscoveryPlatform.Linux
     }
 
 fun GithubRelease.platforms(): Set<DiscoveryPlatform> = assets.mapNotNullTo(LinkedHashSet()) { assetPlatformOf(it.name) }

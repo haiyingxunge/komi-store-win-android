@@ -116,56 +116,12 @@ compose.desktop {
             vendor = "rainxchzed"
             includeAllModules = true
 
-            val currentOs =
-                org.gradle.internal.os.OperatingSystem
-                    .current()
-            targetFormats(
-                *when {
-                    currentOs.isWindows -> arrayOf(TargetFormat.Exe, TargetFormat.Msi)
-                    currentOs.isMacOsX -> arrayOf(TargetFormat.Dmg, TargetFormat.Pkg)
-                    currentOs.isLinux -> arrayOf(TargetFormat.Deb, TargetFormat.Rpm, TargetFormat.AppImage)
-                    else -> emptyArray()
-                },
-            )
+            targetFormats(TargetFormat.Exe, TargetFormat.Msi)
             windows {
                 iconFile.set(project.file("src/jvmMain/resources/logo/app_icon.ico"))
                 menuGroup = "Komi Store"
                 shortcut = true
                 perUserInstall = true
-            }
-            macOS {
-                iconFile.set(project.file("src/jvmMain/resources/logo/app_icon.icns"))
-                bundleID = "zed.rainxch.githubstore"
-
-                infoPlist {
-                    extraKeysRawXml =
-                        """
-                        <key>CFBundleURLTypes</key>
-                        <array>
-                            <dict>
-                                <key>CFBundleURLName</key>
-                                <string>Komi Store Deep Link</string>
-                                <key>CFBundleURLSchemes</key>
-                                <array>
-                                    <string>githubstore</string>
-                                </array>
-                            </dict>
-                        </array>
-                        """.trimIndent()
-                }
-            }
-            linux {
-                iconFile.set(project.file("src/jvmMain/resources/logo/app_icon.png"))
-                appRelease =
-                    libs.versions.projectVersionName
-                        .get()
-                        .toString()
-                debPackageVersion =
-                    libs.versions.projectVersionName
-                        .get()
-                        .toString()
-                menuGroup = "Development"
-                appCategory = "Development"
             }
         }
     }

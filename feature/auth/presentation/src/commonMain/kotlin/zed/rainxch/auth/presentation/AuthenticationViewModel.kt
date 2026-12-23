@@ -741,7 +741,7 @@ class AuthenticationViewModel(
         viewModelScope.launch(Dispatchers.Main.immediate) {
             try {
                 clipboardHelper.copy(
-                    label = "GitHub Code",
+                    label = getString(Res.string.auth_clipboard_github_code),
                     text = start.userCode.filter { it.isLetterOrDigit() },
                 )
 

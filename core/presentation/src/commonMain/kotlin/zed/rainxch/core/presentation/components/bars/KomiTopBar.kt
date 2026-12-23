@@ -368,7 +368,7 @@ private fun PreviewMasthead() {
     KomiTopBar(
         title = "Komi Store",
         titleAccent = "Store",
-        subtitle = "発見 · DISCOVER APPS",
+        subtitle = "Discover apps",
         leading = {
             KomiIconButton(
                 Icons.Default.Search,

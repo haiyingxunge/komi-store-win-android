@@ -39,6 +39,4 @@ data class ReviewReply(
 enum class ReviewPlatform {
     ANDROID,
     WINDOWS,
-    MACOS,
-    LINUX,
 }

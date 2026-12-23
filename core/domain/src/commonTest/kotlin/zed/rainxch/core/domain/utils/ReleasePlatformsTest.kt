@@ -42,7 +42,7 @@ class ReleasePlatformsTest {
     @Test
     fun releasePlatformsIgnoreNonInstallerFiles() {
         assertEquals(
-            setOf(DiscoveryPlatform.Linux, DiscoveryPlatform.Macos, DiscoveryPlatform.Windows),
+            setOf(DiscoveryPlatform.Windows),
             notesnook[1].platforms(),
         )
     }
@@ -53,9 +53,7 @@ class ReleasePlatformsTest {
         assertEquals(
             listOf(
                 DiscoveryPlatform.Android to "3.4.13-android",
-                DiscoveryPlatform.Macos to "v3.4.8",
                 DiscoveryPlatform.Windows to "v3.4.8",
-                DiscoveryPlatform.Linux to "v3.4.8",
             ),
             onAndroid.map { it.platform to it.release.tagName },
         )

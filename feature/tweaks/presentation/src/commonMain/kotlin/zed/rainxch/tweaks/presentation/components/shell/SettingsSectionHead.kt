@@ -32,12 +32,10 @@ private val SkewedStamp =
 @Composable
 fun SettingsSectionHead(
     label: String,
-    slot: TweaksDecorSlot,
     modifier: Modifier = Modifier,
 ) {
     val personality = LocalPersonality.current
     val colors = personality.colors
-    val kicker = tweaksKicker(slot)
     val isManga = personality is MangaPersonality
     Row(
         modifier =
@@ -62,14 +60,6 @@ fun SettingsSectionHead(
             role = KomiTextRole.SectionTitle,
             color = colors.onSurface,
         )
-
-        if (kicker != null) {
-            KomiText(
-                text = kicker,
-                role = KomiTextRole.Caption,
-                color = colors.onSurfaceVariant,
-            )
-        }
 
         Box(
             modifier =

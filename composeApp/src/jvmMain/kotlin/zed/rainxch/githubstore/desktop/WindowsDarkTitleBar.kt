@@ -42,27 +42,6 @@ private const val S_OK = 0
 private val isWindows: Boolean
     get() = DesktopOs.isWindows
 
-private val isMac: Boolean
-    get() = DesktopOs.isMac
-
-fun installMacosSystemAppearance() {
-    if (!isMac) return
-    if (System.getProperty("apple.awt.application.appearance") == null) {
-        System.setProperty("apple.awt.application.appearance", "system")
-    }
-}
-
-fun applyMacosWindowAppearance(
-    window: Window,
-    isDark: Boolean,
-) {
-    if (!isMac) return
-    val frame = window as? javax.swing.JFrame ?: return
-    val key = "apple.awt.windowAppearance"
-    val value = if (isDark) "NSAppearanceNameDarkAqua" else "NSAppearanceNameAqua"
-    runCatching { frame.rootPane.putClientProperty(key, value) }
-}
-
 fun applyWindowsImmersiveDarkMode(
     window: Window,
     isDark: Boolean,

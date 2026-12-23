@@ -53,7 +53,6 @@ import zed.rainxch.core.presentation.components.text.KomiTextRole
 import zed.rainxch.core.presentation.locals.LocalPersonality
 import zed.rainxch.core.presentation.personality.MangaPersonality
 import zed.rainxch.core.presentation.personality.manga.decoration.hardShadow
-import zed.rainxch.core.presentation.personality.usesDecor
 import zed.rainxch.core.presentation.utils.toIcon
 import zed.rainxch.core.presentation.utils.toLabel
 import zed.rainxch.githubstore.core.presentation.res.Res
@@ -66,23 +65,14 @@ import zed.rainxch.githubstore.core.presentation.res.feed_category_reading
 import zed.rainxch.githubstore.core.presentation.res.feed_category_social
 import zed.rainxch.githubstore.core.presentation.res.feed_category_tools
 import zed.rainxch.githubstore.core.presentation.res.sidebar_browse
-import zed.rainxch.githubstore.core.presentation.res.sidebar_browse_jp
 import zed.rainxch.githubstore.core.presentation.res.sidebar_categories
-import zed.rainxch.githubstore.core.presentation.res.sidebar_categories_jp
-import zed.rainxch.githubstore.core.presentation.res.sidebar_nav_charts_jp
-import zed.rainxch.githubstore.core.presentation.res.sidebar_nav_explore_jp
-import zed.rainxch.githubstore.core.presentation.res.sidebar_nav_search_jp
-import zed.rainxch.githubstore.core.presentation.res.sidebar_nav_you_jp
 import zed.rainxch.githubstore.core.presentation.res.sidebar_platform
-import zed.rainxch.githubstore.core.presentation.res.sidebar_platform_jp
 
 private val SidebarPlatforms =
     listOf(
         DiscoveryPlatform.All,
         DiscoveryPlatform.Android,
         DiscoveryPlatform.Windows,
-        DiscoveryPlatform.Macos,
-        DiscoveryPlatform.Linux,
     )
 
 // Material's collapsed wide rail, wide enough for a label under each icon.
@@ -143,7 +133,6 @@ fun DesktopSidebar(
     ) {
         SidebarSideHeading(
             stringResource(Res.string.sidebar_browse),
-            stringResource(Res.string.sidebar_browse_jp),
             rail,
         )
         browseItems.forEach { item ->
@@ -155,7 +144,6 @@ fun DesktopSidebar(
                 }
             SidebarNavRow(
                 label = stringResource(item.titleRes),
-                kicker = navKicker(item.screen),
                 icon = if (selected) item.iconFilled else item.iconOutlined,
                 selected = selected,
                 rail = rail,
@@ -168,7 +156,6 @@ fun DesktopSidebar(
             Spacer(Modifier.height(if (rail) 2.dp else 6.dp))
             SidebarSideHeading(
                 stringResource(Res.string.sidebar_platform),
-                stringResource(Res.string.sidebar_platform_jp),
                 rail,
             )
             SidebarPlatforms.forEach { p ->
@@ -185,7 +172,6 @@ fun DesktopSidebar(
             Spacer(Modifier.height(if (rail) 2.dp else 6.dp))
             SidebarSideHeading(
                 stringResource(Res.string.sidebar_categories),
-                stringResource(Res.string.sidebar_categories_jp),
                 rail,
             )
             FeedCategory.entries.forEach { c ->
@@ -203,7 +189,6 @@ fun DesktopSidebar(
 @Composable
 private fun SidebarSideHeading(
     title: String,
-    jp: String,
     rail: Boolean,
 ) {
     val colors = LocalPersonality.current.colors
@@ -224,33 +209,19 @@ private fun SidebarSideHeading(
             )
         }
     } else {
-        Row(
+        KomiText(
+            text = title,
+            role = KomiTextRole.Overline,
+            color = colors.onSurfaceVariant,
+            maxLines = 1,
             modifier = Modifier.fillMaxWidth().padding(start = 4.dp, top = 4.dp, bottom = 2.dp),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            KomiText(
-                text = title,
-                role = KomiTextRole.Overline,
-                color = colors.onSurfaceVariant,
-                maxLines = 1,
-            )
-            if (LocalPersonality.current.usesDecor) {
-                KomiText(
-                    text = jp,
-                    role = KomiTextRole.Caption,
-                    color = colors.onSurfaceVariant,
-                    maxLines = 1,
-                )
-            }
-        }
+        )
     }
 }
 
 @Composable
 private fun SidebarNavRow(
     label: String,
-    kicker: String?,
     icon: androidx.compose.ui.graphics.vector.ImageVector,
     selected: Boolean,
     rail: Boolean,
@@ -308,14 +279,6 @@ private fun SidebarNavRow(
                 maxLines = 1,
                 modifier = Modifier.weight(1f),
             )
-            kicker?.takeIf { LocalPersonality.current.usesDecor }?.let {
-                KomiText(
-                    text = it,
-                    role = KomiTextRole.Caption,
-                    color = fg.copy(alpha = 0.8f),
-                    maxLines = 1,
-                )
-            }
         }
     }
 }
@@ -599,16 +562,6 @@ private fun Modifier.hoverWash(color: Color): Modifier {
         .hoverable(interaction)
         .background(if (hovered) color.copy(alpha = 0.08f) else Color.Transparent)
 }
-
-@Composable
-private fun navKicker(screen: GithubStoreGraph): String? =
-    when (screen::class) {
-        GithubStoreGraph.ExploreScreen::class -> stringResource(Res.string.sidebar_nav_explore_jp)
-        GithubStoreGraph.ChartsScreen::class -> stringResource(Res.string.sidebar_nav_charts_jp)
-        GithubStoreGraph.SearchScreen()::class -> stringResource(Res.string.sidebar_nav_search_jp)
-        GithubStoreGraph.ProfileGraph.ProfileScreen::class -> stringResource(Res.string.sidebar_nav_you_jp)
-        else -> null
-    }
 
 private fun FeedCategory.sidebarLabelRes() =
     when (this) {

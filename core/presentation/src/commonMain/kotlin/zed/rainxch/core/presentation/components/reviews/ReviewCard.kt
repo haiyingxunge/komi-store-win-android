@@ -50,12 +50,8 @@ import zed.rainxch.core.presentation.locals.LocalPersonality
 import zed.rainxch.core.presentation.utils.formatRelativeLong
 import zed.rainxch.githubstore.core.presentation.res.Res
 import zed.rainxch.githubstore.core.presentation.res.ic_platform_android
-import zed.rainxch.githubstore.core.presentation.res.ic_platform_linux
-import zed.rainxch.githubstore.core.presentation.res.ic_platform_macos
 import zed.rainxch.githubstore.core.presentation.res.ic_platform_windows
 import zed.rainxch.githubstore.core.presentation.res.platform_section_android
-import zed.rainxch.githubstore.core.presentation.res.platform_section_linux
-import zed.rainxch.githubstore.core.presentation.res.platform_section_macos
 import zed.rainxch.githubstore.core.presentation.res.platform_section_windows
 import zed.rainxch.githubstore.core.presentation.res.reviews_action_delete
 import zed.rainxch.githubstore.core.presentation.res.reviews_action_delete_reply
@@ -267,8 +263,6 @@ private fun ReviewPlatform.label(): String =
         when (this) {
             ReviewPlatform.ANDROID -> Res.string.platform_section_android
             ReviewPlatform.WINDOWS -> Res.string.platform_section_windows
-            ReviewPlatform.MACOS -> Res.string.platform_section_macos
-            ReviewPlatform.LINUX -> Res.string.platform_section_linux
         },
     )
 
@@ -278,8 +272,6 @@ private fun ReviewPlatform.icon() =
         when (this) {
             ReviewPlatform.ANDROID -> Res.drawable.ic_platform_android
             ReviewPlatform.WINDOWS -> Res.drawable.ic_platform_windows
-            ReviewPlatform.MACOS -> Res.drawable.ic_platform_macos
-            ReviewPlatform.LINUX -> Res.drawable.ic_platform_linux
         },
     )
 
