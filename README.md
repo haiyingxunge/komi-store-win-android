@@ -92,6 +92,11 @@ Android 调试包：
 - `core/presentation/src/commonMain/composeResources/`：多语言字符串、字体与图片资源
 - `media-resources/`：图标、横幅与界面截图
 
+## 贡献者
+
+- 本精简分支的修改与维护：**豆包 + Qwen4-35B-A3B**
+- 上游原作者与社区贡献者：rainxchzed 及 [komi-store/komi-store](https://github.com/komi-store/komi-store) 的贡献者
+
 ## 致谢与许可
 
 - 基于 [komi-store/komi-store](https://github.com/komi-store/komi-store)（作者 rainxchzed 及贡献者），依据 [Apache License 2.0](LICENSE) 分发。
