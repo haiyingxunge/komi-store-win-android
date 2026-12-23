@@ -1,214 +1,102 @@
 <div align="center">
-  <br/>
-  <img src="media-resources/app_icon.png" width="200" alt="Komi Store app icon" />
+  <img src="media-resources/app_icon.png" width="140" alt="Komi Store 图标" />
 
-# Komi Store
+# Komi Store（Windows 11 / Android 精简版）
 
-</div>
-
-<p align="center">
- <a href="https://github.com/komi-store/komi-store/releases/latest">
-  <img src="https://api.github-store.org/v1/badge/komi-store/komi-store/downloads/5/2?label=Downloads%20:" alt="Downloads"/>
-</a>
-<a href="https://github.com/komi-store/komi-store/stargazers">
-  <img src="https://m3-markdown-badges.vercel.app/stars/3/2/komi-store/komi-store" alt="Stars"/>
-</a>
-<a href="https://github.com/komi-store/komi-store/releases/latest">
-  <img src="https://api.github-store.org/v1/badge/komi-store/komi-store/release/9/1?label=Latest%20version%20:" alt="Latest release"/>
-</a>
-</p>
-
-<table align="center">
-  <tr>
-    <td>
-      <a href="https://trendshift.io/repositories/22313" target="_blank"><img src="https://trendshift.io/api/badge/repositories/22313" alt="komi-store%2Fkomi-store | Trendshift" width="250" height="55" /></a>
-    </td>
-    <td>
-      <a href="https://hellogithub.com/en/repository/kurikomi-labs/komi-store" target="_blank"><img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=a95f4a4830bc4a69b56f96ac7efaacf8&claim_uid=sOz1lfiG4ARQYIK&theme=dark" alt="Featured｜HelloGitHub" width="250" height="54" /></a>
-    </td>
-  </tr>
-</table>
-
-<div align="center">
-
-## Project Overview 🗺️
-
-Komi Store is a cross-platform app store for releases on GitHub, Codeberg and other Forgejo or Gitea forges, designed to simplify discovering and installing open-source software.
+基于 [komi-store/komi-store](https://github.com/komi-store/komi-store) 的第三方精简分支：仅保留 Windows 11 绿色便携版与 Android 端，清理日文装饰文案与日语本地化，统一标准无衬线字体，主界面中文说明。
 
 </div>
 
----
+![Windows 桌面端界面](media-resources/screenshots/desktop/portable-windows.png)
 
-<div align="center">
-  <a href="https://github.com/Safouene1/support-palestine-banner/blob/master/Markdown-pages/Support.md">
-    <img src="https://raw.githubusercontent.com/Safouene1/support-palestine-banner/master/banner-project.svg" alt="Support Palestine" style="width: 100%;" />
-  </a>
-</div>
+## 简介
 
-> [!CAUTION]
-> Free and Open-Source Android is under threat. Google will turn Android into a locked-down platform, restricting your essential freedom to install apps of your choice. Make your voice heard – [keepandroidopen.org](https://keepandroidopen.org/).
+Komi Store 是一个用于发现和安装开源软件的应用商店，支持 GitHub、Codeberg、Forgejo/Gitea 等平台发布的 Release。本仓库在原项目基础上做了面向 Windows 11 与 Android 的裁剪和整理，桌面端以免安装的绿色文件夹形式分发。
 
-<p align="center">
-  <img src="media-resources/banner.jpeg" width="99%" />
-</p>
+> 本仓库是社区修改分支，与 Komi Store 官方无关；相关问题请在本仓库反馈，不要提交给上游。
 
-| 1 | 2 | 3 | 4 | 5 | 6 |
-| --- | --- | --- | --- | --- | --- |
-| ![](media-resources/screenshots/mobile/01.jpg) | ![](media-resources/screenshots/mobile/02.jpg) | ![](media-resources/screenshots/mobile/03.jpg) | ![](media-resources/screenshots/mobile/04.jpg) | ![](media-resources/screenshots/mobile/05.jpg) | ![](media-resources/screenshots/mobile/06.jpg) |
+## 功能
 
----
+- 发现 / 排行榜 / 搜索 GitHub、Codeberg、Forgejo（含 Gitea）等平台的开源应用发布
+- 浏览版本、下载与安装 Release 资源，管理本地应用与更新
+- README 与发布说明 Markdown 渲染、代码语法高亮
+- 自动翻译 README / 发布说明
+- 收藏、应用管理、外观与行为调整（Tweaks）
+- Windows 桌面端：窗口状态记忆、系统代理、深色标题栏、系统菜单与托盘等
+- Android 端：Material 3 界面、后台下载通知等
 
-### Download
+## 平台支持
 
-<p>
-  <a href="https://github.com/komi-store/komi-store/releases">
-    <img src="https://i.ibb.co/q0mdc4Z/get-it-on-github.png" height="80" alt="Get it on GitHub" />
-  </a>
-  <a href="https://f-droid.org/en/packages/zed.rainxch.githubstore/">
-    <img src="https://f-droid.org/badge/get-it-on.png" height="80" alt="Get it on F-Droid" />
-  </a>
-</p>
+- **Windows 11 x64**：绿色便携文件夹，解压/拷贝即用，不产生安装记录，不依赖本机安装 JDK
+- **Android**：构建调试 APK 或使用 Android Studio 安装
 
-> [!IMPORTANT]
-> **macOS Users:** You may see a warning that Apple cannot verify Komi Store. This happens because the app is distributed outside the App Store and is not notarized yet. Allow it via System Settings → Privacy & Security → Open Anyway, or run `xattr -dr com.apple.quarantine /Applications/Komi-Store.app` after installing.
+已移除：Linux（Flatpak / deb / rpm / AppImage）、macOS、Homebrew、WinGet 及 Exe/Msi 安装器。
 
-**Scoop**
+## 相对上游的主要改动
+
+1. **平台精简**：只保留 Windows 11 + Android 的编译目标、打包脚本、图标与平台枚举，移除 macOS / Linux / iOS 分支与安装器。
+2. **日文清理**：删除全部日式装饰文案（侧栏、标题副标题、导航 kicker、平台选择标题、列表结尾等）及源码中硬编码的片假名；移除日语界面资源与语言选项（保留其余 13 种语言）。
+3. **字体标准化**：两套外观的标题与正文统一使用 Noto Sans 系列（中文 Noto Sans SC、日文 Noto Sans JP、韩文 Noto Sans KR 等），移除 Anton、Dela Gothic One、ZCOOL 黄油体、Oswald、Black Han Sans 等花体字体。
+4. **文案资源化**：`NO.` / `New Release`、剪贴板提示、分享与导入对话框标题、Android 通知渠道名等硬编码文案迁入字符串资源。
+5. **桌面端绿色分发**：由安装器（Exe / Msi）改为 Compose Desktop `createDistributable` app-image；`Komi-Store.exe` 只作为入口读取 `app/Komi-Store.cfg`，内置 JDK 21 运行时。
+
+## 下载与运行
+
+### Windows 11 绿色版
+
+产物目录结构：
+
+```text
+Komi-Store/
+├── Komi-Store.exe      # 启动入口，读取 app/Komi-Store.cfg
+├── app/                # 配置文件与全部依赖 jar
+└── runtime/            # 内置 Java 21 运行时
+```
+
+双击 `Komi-Store.exe` 即可启动，可整体拷贝到任意目录，不会自解压安装。首次运行会在 `%APPDATA%\Komi-Store` 保存设置与缓存，在 `%LOCALAPPDATA%\Komi-Store\logs` 写入日志。
+
+### Android
+
+使用 Android 设备安装构建出的 APK 即可。
+
+## 从源码构建
+
+环境要求：
+
+- **JDK 21**（必须。依赖按 Java 21 编译，使用 JDK 17 打包会报 `class file version 65.0 ... up to 61.0`）
+- Android SDK（构建 Android 时使用，并配置 `ANDROID_HOME`）
+
+Windows 桌面绿色版：
 
 ```powershell
-scoop bucket add komi-store https://github.com/komi-store/komi-store-scoop-bucket
-scoop install komi-store/komi-store
+.\gradlew.bat :composeApp:createDistributable
 ```
 
-**WinGet**
+产物目录：`composeApp\build\compose\binaries\main\app\Komi-Store\`
+
+Android 调试包：
 
 ```powershell
-winget install zed.rainxch.githubstore
+.\gradlew.bat :androidApp:assembleDebug
 ```
 
-> [!TIP]
-> **macOS Users:** Install Komi Store with Homebrew.
+产物路径：`androidApp\build\outputs\apk\debug\androidApp-debug.apk`
 
-**Homebrew**
+## 项目结构
 
-```bash
-brew tap komi-store/komi-store
-brew install --cask komi-store
-```
----
+- `composeApp/`：跨平台 UI 入口与桌面端启动逻辑
+- `androidApp/`：Android 应用壳与资源
+- `core/`：domain / data / presentation 等共享基础模块
+- `feature/`：发现、排行榜、搜索、详情、认证、设置等业务模块
+- `build-logic/`：Gradle 约定插件
+- `core/presentation/src/commonMain/composeResources/`：多语言字符串、字体与图片资源
+- `media-resources/`：图标、横幅与界面截图
 
-### Features
+## 致谢与许可
 
-- **Smart discovery**
-- **Recently Released**
-- **Release browser & installs**
-- **Download mirror system**
-- **Rich details screen**
-- **App management**
-- **Collections**
-- **Tweaks**
-- **Localization** (Available in 14 languages)
-- **Network & performance**
+- 基于 [komi-store/komi-store](https://github.com/komi-store/komi-store)（作者 rainxchzed 及贡献者），依据 [Apache License 2.0](LICENSE) 分发。
+- 本仓库的修改部分同样遵循 Apache-2.0；原项目名称、图标及商标归其原作者所有。
 
----
+## 免责声明
 
-### Team
-
-<table align="center">
-  <tr>
-    <td align="center">
-      <a href="https://github.com/rainxchzed">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://wsrv.nl/?url=github.com%2Frainxchzed.png%3Fsize%3D400&precrop=true&cx=32&cy=32&cw=336&ch=336&w=220&h=220&fit=cover&mask=circle&mbg=0d1117&maxage=7d" />
-          <img src="https://wsrv.nl/?url=github.com%2Frainxchzed.png%3Fsize%3D400&precrop=true&cx=32&cy=32&cw=336&ch=336&w=220&h=220&fit=cover&mask=circle&mbg=ffffff&maxage=7d" width="110" alt="rainxchzed" />
-        </picture>
-      </a>
-      <br />
-      <a href="https://github.com/rainxchzed"><b>rainxchzed</b></a>
-      <br />
-      <img src="https://img.shields.io/badge/Creator-3D4654?style=flat-square" alt="Creator" />
-    </td>
-    <td align="center">
-      <a href="https://github.com/illumiat">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://wsrv.nl/?url=github.com%2Fillumiat.png%3Fsize%3D400&precrop=true&cx=32&cy=32&cw=336&ch=336&w=220&h=220&fit=cover&mask=circle&mbg=0d1117&maxage=7d" />
-          <img src="https://wsrv.nl/?url=github.com%2Fillumiat.png%3Fsize%3D400&precrop=true&cx=32&cy=32&cw=336&ch=336&w=220&h=220&fit=cover&mask=circle&mbg=ffffff&maxage=7d" width="110" alt="illumiat" />
-        </picture>
-      </a>
-      <br />
-      <a href="https://github.com/illumiat"><b>illumiat</b></a>
-      <br />
-      <img src="https://img.shields.io/badge/Maintainer-3D4654?style=flat-square" alt="Maintainer" />
-    </td>
-    <td align="center">
-      <a href="https://github.com/KelvinCrag">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://wsrv.nl/?url=github.com%2FKelvinCrag.png%3Fsize%3D400&precrop=true&cx=32&cy=32&cw=336&ch=336&w=220&h=220&fit=cover&mask=circle&mbg=0d1117&maxage=7d" />
-          <img src="https://wsrv.nl/?url=github.com%2FKelvinCrag.png%3Fsize%3D400&precrop=true&cx=32&cy=32&cw=336&ch=336&w=220&h=220&fit=cover&mask=circle&mbg=ffffff&maxage=7d" width="110" alt="KelvinCrag" />
-        </picture>
-      </a>
-      <br />
-      <a href="https://github.com/KelvinCrag"><b>KelvinCrag</b></a>
-      <br />
-      <img src="https://img.shields.io/badge/Maintainer-3D4654?style=flat-square" alt="Maintainer" />
-    </td>
-    <td align="center">
-      <a href="https://github.com/YumeYuka">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://wsrv.nl/?url=github.com%2FYumeYuka.png%3Fsize%3D400&precrop=true&cx=32&cy=32&cw=336&ch=336&w=220&h=220&fit=cover&mask=circle&mbg=0d1117&maxage=7d" />
-          <img src="https://wsrv.nl/?url=github.com%2FYumeYuka.png%3Fsize%3D400&precrop=true&cx=32&cy=32&cw=336&ch=336&w=220&h=220&fit=cover&mask=circle&mbg=ffffff&maxage=7d" width="110" alt="YumeYuka" />
-        </picture>
-      </a>
-      <br />
-      <a href="https://github.com/YumeYuka"><b>YumeYuka</b></a>
-      <br />
-      <img src="https://img.shields.io/badge/Maintainer-3D4654?style=flat-square" alt="Maintainer" />
-    </td>
-  </tr>
-</table>
-
-<p align="center">
-  <sub>Maintainers are listed in alphabetical order.</sub>
-</p>
-
----
-
-### Join Community
-
-<p align="center">
-  <a href="https://discord.komistore.app"><img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" /></a>
-  <a href="https://t.me/komistoreapp"><img src="https://img.shields.io/badge/Telegram%20Channel-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram Channel" /></a>
-  <a href="https://t.me/komistore_discussion"><img src="https://img.shields.io/badge/Telegram%20Group-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram Group" /></a>
-</p>
-
----
-
-
-### APK Signing Certificate
-
-SHA-256:
-`B7:F2:8E:19:8E:48:C1:93:B0:38:C6:5D:92:DD:F7:BC:07:7B:0D:B5:9E:BC:9B:25:0A:6D:AC:48:C1:18:03:CA`
-
----
-
-### Business Inquiries
-
-Komi Store is open to partnerships, sponsorships, and integrations.
-
-If you're interested in working together, reach out:
-
-📧 **Email:** hello@komistore.app
-💬 **Discord:** [Join our community](https://discord.komistore.app)
-
----
-
-### Disclaimer
-
-Komi Store only helps you discover and download release assets that are already published on
-GitHub, Codeberg and other forges by third‑party developers.
-The contents, safety, and behavior of those downloads are entirely the responsibility of their
-respective authors and distributors, not this project.
-
-By using Komi Store, you understand and agree that you install and run any downloaded software at
-your own risk.
-This project does not review, validate, or guarantee that any installer is safe, free of malware, or
-fit for any particular purpose.
+Komi Store 仅用于发现和下载第三方开发者在 GitHub、Codeberg 等平台公开发布的 Release 资源。下载内容的安全性、合法性及行为由对应作者和分发者负责。使用本软件下载、安装的任何程序风险自负；本项目不审查、不验证、不保证任何安装包的安全性、无恶意代码或适用性。
