@@ -10,7 +10,6 @@ object AppLanguages {
             AppLanguage("fr", "Français"),
             AppLanguage("hi", "हिन्दी"),
             AppLanguage("it", "Italiano"),
-            AppLanguage("ja", "日本語"),
             AppLanguage("ko", "한국어"),
             AppLanguage("pl", "Polski"),
             AppLanguage("ru", "Русский"),
