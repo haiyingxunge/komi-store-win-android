@@ -861,21 +861,27 @@ private fun PickAssetStep(
                         )
                     }
 
-                    if (isSelected && downloadProgress != null) {
+                    if (isSelected && isProcessing) {
                         Spacer(Modifier.width(8.dp))
 
-                        KomiCircularProgress(
-                            progress = { downloadProgress / 100f },
-                            modifier = Modifier.size(24.dp),
-                        )
+                        if (downloadProgress != null) {
+                            KomiCircularProgress(
+                                progress = { downloadProgress / 100f },
+                                modifier = Modifier.size(24.dp),
+                            )
 
-                        Spacer(Modifier.width(4.dp))
+                            Spacer(Modifier.width(4.dp))
 
-                        KomiText(
-                            text = "$downloadProgress%",
-                            role = KomiTextRole.Caption,
-                            color = colors.primary,
-                        )
+                            KomiText(
+                                text = "$downloadProgress%",
+                                role = KomiTextRole.Caption,
+                                color = colors.primary,
+                            )
+                        } else {
+                            KomiCircularProgress(
+                                modifier = Modifier.size(24.dp),
+                            )
+                        }
                     }
                 }
 

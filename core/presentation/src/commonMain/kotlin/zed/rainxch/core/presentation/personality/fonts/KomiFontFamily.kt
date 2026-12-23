@@ -18,14 +18,19 @@ import zed.rainxch.githubstore.core.presentation.res.noto_sans_sc
 
 object KomiFontFamily {
     @Composable
-    fun jetBrainsMono(): FontFamily = FontFamily(Font(Res.font.jetbrains_mono, FontWeight.Normal))
+    fun jetBrainsMono(): FontFamily =
+        if (usesSystemFonts()) FontFamily.Monospace else FontFamily(Font(Res.font.jetbrains_mono, FontWeight.Normal))
 
     @Composable
     fun geistMono(): FontFamily =
-        FontFamily(
-            Font(Res.font.geist_mono, FontWeight.Normal),
-            Font(Res.font.geist_mono, FontWeight.Medium),
-        )
+        if (usesSystemFonts()) {
+            FontFamily.Monospace
+        } else {
+            FontFamily(
+                Font(Res.font.geist_mono, FontWeight.Normal),
+                Font(Res.font.geist_mono, FontWeight.Medium),
+            )
+        }
 
     @Composable
     fun notoSans(): FontFamily = text(Res.font.noto_sans)

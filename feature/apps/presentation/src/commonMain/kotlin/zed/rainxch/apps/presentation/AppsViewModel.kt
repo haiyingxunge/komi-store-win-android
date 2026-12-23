@@ -2239,6 +2239,13 @@ class AppsViewModel(
                         throw e
                     } catch (e: Exception) {
                         logger.debug("Could not fetch release for validation: ${e.message}")
+                        _state.update {
+                            it.copy(
+                                isValidatingRepo = false,
+                                linkValidationStatus = null,
+                                repoValidationError = getString(Res.string.failed_to_link, e.message ?: ""),
+                            )
+                        }
                         return@launch
                     }
 
@@ -2351,7 +2358,7 @@ class AppsViewModel(
                 it.copy(
                     linkSelectedAsset = asset,
                     linkDownloadProgress = null,
-                    linkValidationStatus = null,
+                    linkValidationStatus = getString(Res.string.validating_repo),
                     repoValidationError = null,
                 )
             }
@@ -2390,6 +2397,7 @@ class AppsViewModel(
                 logger.error("Failed to link app: ${e.message}")
                 _state.update {
                     it.copy(
+                        linkSelectedAsset = null,
                         linkDownloadProgress = null,
                         linkValidationStatus = null,
                         repoValidationError = getString(Res.string.failed_to_link, e.message ?: ""),

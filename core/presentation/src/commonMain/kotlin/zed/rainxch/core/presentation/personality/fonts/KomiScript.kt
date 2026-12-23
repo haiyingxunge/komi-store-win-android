@@ -35,12 +35,16 @@ fun komiScriptForLanguageTag(tag: String?): KomiScript {
 
 @Composable
 fun standardFontFamily(script: KomiScript): FontFamily =
-    when (script) {
-        KomiScript.Latin, KomiScript.Cyrillic -> KomiFontFamily.notoSans()
-        KomiScript.Arabic -> KomiFontFamily.notoSansArabic()
-        KomiScript.Devanagari -> KomiFontFamily.notoSansDevanagari()
-        KomiScript.Bengali -> KomiFontFamily.notoSansBengali()
-        KomiScript.HanSimplified -> KomiFontFamily.notoSansSc()
-        KomiScript.Japanese -> KomiFontFamily.notoSansJp()
-        KomiScript.Korean -> KomiFontFamily.notoSansKr()
+    if (usesSystemFonts()) {
+        FontFamily.Default
+    } else {
+        when (script) {
+            KomiScript.Latin, KomiScript.Cyrillic -> KomiFontFamily.notoSans()
+            KomiScript.Arabic -> KomiFontFamily.notoSansArabic()
+            KomiScript.Devanagari -> KomiFontFamily.notoSansDevanagari()
+            KomiScript.Bengali -> KomiFontFamily.notoSansBengali()
+            KomiScript.HanSimplified -> KomiFontFamily.notoSansSc()
+            KomiScript.Japanese -> KomiFontFamily.notoSansJp()
+            KomiScript.Korean -> KomiFontFamily.notoSansKr()
+        }
     }
