@@ -1,14 +1,14 @@
 # Distribution (maintainers)
 
-Desktop installers are built by `.github/workflows/build-desktop-platforms.yml` on every push to the `generate-installers` branch. Its `release` job reads `projectVersionName` and creates the draft release `v<version>`.
+Windows desktop output is a portable jpackage app-image: `.github/workflows/build-desktop-platforms.yml` runs `:composeApp:createDistributable` on every push to the `generate-installers` branch, zips the app-image and stages it with the release. Its `release` job reads `projectVersionName` and creates the draft release `v<version>` containing only the portable zip. There are no Exe/MSI installers anymore.
 
-## Windows signing (SignPath Foundation)
+## Windows signing
 
-The `sign-windows` job runs after every push to `generate-installers`. The SignPath action is pinned to a commit SHA. Secrets: `SIGNPATH_API_TOKEN`, `SIGNPATH_ORGANIZATION_ID` (`1ecf111e-...`). The variable `SIGNPATH_SIGNING_POLICY_SLUG` is `test-signing` until the production certificate is issued, then `release-signing`. Project slug `GitHub-Store`, artifact configuration slug `initial`. The unsigned artifact is deleted after signing, so only `windows-installers-signed` reaches the draft release.
+The portable launcher ships unsigned; the old `sign-windows` SignPath job that signed the .exe/.msi installers was removed together with the installers. The `SIGNPATH_API_TOKEN`, `SIGNPATH_ORGANIZATION_ID` secrets and `SIGNPATH_SIGNING_POLICY_SLUG` variable remain defined but unused.
 
 ## WinGet
 
-`.github/workflows/winget-publish.yml` fires on `release: [released]` and uses `vedantmgoyal9/winget-releaser` to publish the MSI (`installers-regex: '\.msi$'`) as `zed.rainxch.githubstore`. The secret `WINGET_TOKEN` is a PAT with `Contents` and `Pull requests` write access on `komi-store/winget-pkgs` (a fork of `microsoft/winget-pkgs`). The workflow doesn't set `fork-user`; the action defaults it to the repository owner, `komi-store`.
+`.github/workflows/winget-publish.yml` fires on `release: [released]` and uses `vedantmgoyal9/winget-releaser` with `installers-regex: '\.msi$'`. Since the MSI packaging was dropped the release carries no .msi, so WinGet publishing finds nothing and needs to be reworked (or the workflow disabled) before the next release. The secret `WINGET_TOKEN` is a PAT with `Contents` and `Pull requests` write access on `komi-store/winget-pkgs` (a fork of `microsoft/winget-pkgs`). The workflow doesn't set `fork-user`; the action defaults it to the repository owner, `komi-store`.
 
 ## Scoop
 

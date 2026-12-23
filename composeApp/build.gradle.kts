@@ -1,5 +1,3 @@
-import org.jetbrains.compose.desktop.application.dsl.TargetFormat
-
 plugins {
     alias(libs.plugins.convention.cmp.library)
     alias(libs.plugins.kotlin.serialization)
@@ -116,7 +114,6 @@ compose.desktop {
             vendor = "rainxchzed"
             includeAllModules = true
 
-            targetFormats(TargetFormat.Exe, TargetFormat.Msi)
             windows {
                 iconFile.set(project.file("src/jvmMain/resources/logo/app_icon.ico"))
                 menuGroup = "Komi Store"
